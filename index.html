@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Piquenique pixel — gatinho sentado, Kuromi e Hello Kitty</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;background:#fbe3ea}canvas{width:min(96vw,720px);aspect-ratio:4/3;image-rendering:pixelated;border-radius:10px;box-shadow:0 8px 30px #0003}button{font:600 15px system-ui;padding:9px 18px;border:0;border-radius:999px;background:#e87fa8;color:#fff;cursor:pointer}button:disabled{opacity:.6}</style></head><body>
-<canvas id="c" width="240" height="180" aria-label="Gatinho laranja sentado à esquerda só piscando, Kuromi no meio e Hello Kitty com boquinha sorrindo à direita, cupcakes juntinhos perto delas na toalha de piquenique, borboletinhas voando e ipê-rosa"></canvas>
+<canvas id="c" width="240" height="180" aria-label="Gatinho laranja sentado à esquerda só piscando, Kuromi no meio e Hello Kitty com boquinha sorrindo à direita, as duas segurando xícara de chá com vapor saindo, cupcakes juntinhos perto delas na toalha de piquenique, borboletinhas voando e ipê-rosa"></canvas>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d'),LOOP=8.5,TAU=Math.PI*2;
 const R=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
@@ -75,6 +75,17 @@ R(x+11,y+2,6,1,'#6b3f3a');R(x+11,y+5,6,1,'#6b3f3a');R(x+11,y+8,5,1,'#6b3f3a');
 E(x-11,y+7,2,1,'#f7a8c4');E(x+11,y+7,2,1,'#f7a8c4');
 E(x+10,y-13,5,4,'#e84a6f');E(x+17,y-13,5,4,'#e84a6f');E(x+13,y-13,3,3,'#f28bb4');
 g.restore()}
+function xicara(x,y,t,k){
+// vaporzinho subindo em ondinhas
+for(let i=0;i<3;i++){const q=(t+i/3)%1;
+E(x-3+i*3+Math.sin((q*2+i)*Math.PI)*2,y-4-q*13,1,2,'rgba(255,255,255,'+(0.95-q*0.6)+')')}
+E(x,y+7,8,2,'#fff');
+poly([[x-7,y],[x+7,y],[x+5,y+6],[x-5,y+6]],k);
+E(x,y,7,2,'#c47b4a');E(x-2,y,2,1,'#e0a878');
+R(x+7,y+1,2,1,'#6b3f3a');R(x+8,y+2,1,2,'#6b3f3a');R(x+7,y+4,2,1,'#6b3f3a');
+E(x,y+3,2,1,'#e84a6f');
+// patinhas segurando a xícara dos dois lados
+O(x-8,y+3,3,2,'#fff');O(x+8,y+3,3,2,'#fff')}
 function cupcake(x,y,k,f){
 E(x,y+11,10,2,'#fff');
 poly([[x-7,y],[x+7,y],[x+5,y+10],[x-5,y+10]],k);
@@ -96,6 +107,8 @@ const b=o=>Math.abs(Math.sin(u*TAU*2+o))*3,pisca=o=>((u+o)%0.33)<0.035;
 gatinho(62,100,pisca(.1));
 kuromi(118,100-b(1.2),b(1.2),pisca(.2));
 kitty(168,104-b(2.4),b(2.4),pisca(.3));
+xicara(118,118-b(1.2),u*4,'#fbd3e0');
+xicara(168,122-b(2.4),u*4+.5,'#fff');
 cupcake(88,138,'#e87fa8','#fff0f6');cupcake(108,144,'#8ecae6','#f7a8c4');
 cupcake(132,144,'#f2a65a','#fff');cupcake(152,138,'#b388d9','#fbd3e0');
 borboleta(38+Math.sin(u*TAU)*16,56+Math.cos(u*TAU*2)*7,u*TAU*12,'#f28bb4');
