@@ -1,10 +1,10 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Piquenique pixel — Hello Kitty, Kuromi e gatinho de pelúcia</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;background:#f3e8d7}canvas{width:min(96vw,720px);height:auto;image-rendering:pixelated;border-radius:10px;box-shadow:0 10px 30px rgba(90,60,40,.25)}button{font:600 16px system-ui;padding:10px 20px;border:0;border-radius:999px;background:#8b5cf6;color:#fff;cursor:pointer}</style></head><body>
-<canvas id="c" width="240" height="180" aria-label="Gatinho cinza, Kuromi e Hello Kitty de pelúcia pixeladas em um piquenique"></canvas>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;background:#f3e8d7}canvas{width:min(96vw,960px);height:auto;image-rendering:pixelated;border-radius:10px;box-shadow:0 10px 30px rgba(90,60,40,.25)}button{font:600 16px system-ui;padding:10px 20px;border:0;border-radius:999px;background:#8b5cf6;color:#fff;cursor:pointer}</style></head><body>
+<canvas id="c" width="960" height="720" aria-label="Gatinho cinza, Kuromi e Hello Kitty de pelúcia pixeladas em um piquenique"></canvas>
 <button id="b" type="button">Baixar vídeo</button>
 <script>
-const c=document.getElementById('c'),g=c.getContext('2d'),LOOP=8.5,TAU=Math.PI*2;g.imageSmoothingEnabled=false;
+const c=document.getElementById('c'),bg=document.createElement('canvas');bg.width=960;bg.height=720;let g=c.getContext('2d',{alpha:false});const LOOP=8.5,TAU=Math.PI*2;g.scale(4,4);g.imageSmoothingEnabled=false;
 const R=(x,y,w,h,k)=>{g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
 function E(x,y,rx,ry,k){for(let i=-ry;i<=ry;i++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(i/(ry+.5))**2)));R(x-w,y+i,2*w+1,1,k)}}
 const MAR='#7b4a2d',OLHO='#2b2433';
@@ -42,8 +42,8 @@ for(let i=0;i<6;i++){const x=20+i*13,y=91+Math.sin(i/5*Math.PI)*5;L(x,y,x+13,91+
 L(10,118,4,126,2,'#8a5a44');L(94,118,100,126,2,'#8a5a44');
 }
 function toalha(){
-g.save();g.translate(120,144);g.rotate(-.1);g.beginPath();g.rect(-112,-27,224,54);g.clip();
-for(let y=0;y<6;y++)for(let x=0;x<16;x++)R(-112+x*14,-27+y*9,14,9,(x+y)%2?'#fff3e2':'#f4b8c1');
+R(11,120,224,54,'rgba(90,60,40,.18)');g.save();g.beginPath();g.rect(8,117,224,54);g.clip();
+for(let y=0;y<6;y++)for(let x=0;x<16;x++)R(8+x*14,117+y*9,14,9,(x+y)%2?'#fff3e2':'#f4b8c1');g.strokeStyle='#e7548c';g.lineWidth=2;g.strokeRect(9,118,222,52);
 g.restore();
 }
 function escala(x,f,fonte,fy){g.save();g.translate(x,fonte);g.scale(f,fy||f);g.translate(-x,-fonte);}
@@ -89,8 +89,8 @@ poly([[x+13,y-23],[x+5,y-28],[x+6,y-18]],'#e7548c');poly([[x+13,y-23],[x+21,y-28
 g.restore();}
 function cupcake(x,y,k){R(x-5,y,10,8,'#d99a5b');R(x-5,y,10,2,'#b97a45');E(x,y-2,6,4,k);E(x,y-6,3,2,k);E(x,y-9,2,2,'#d6455b');R(x-1,y-12,2,3,'#5f9e6e')}
 function borboleta(x,y,t,k){const f=Math.round(Math.sin(t*10+x)*2);E(x-4,y-f,4,3,k);E(x+4,y-f,4,3,k);E(x-3,y+3,3,2,k);E(x+3,y+3,3,2,k);R(x-1,y-3,2,8,OLHO);L(x,y-3,x-3,y-7,1,OLHO);L(x,y-3,x+3,y-7,1,OLHO)}
-function frame(t){
-cenario(t);cabana(t);toalha();
+let fundoPronto=false;function fundo(){if(fundoPronto)return;const atual=g;g=bg.getContext('2d',{alpha:false});g.scale(4,4);g.imageSmoothingEnabled=false;cenario(0);cabana(0);toalha();g=atual;fundoPronto=true}function frame(t){
+fundo();g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.restore();
 const bob=(t,o)=>Math.round(Math.sin(t*2.2+o)*1.5);
 const pisca=(t,o)=>(t+o)%3.4<.14;
 gatinho(62,106,t,pisca(t,2.1));
