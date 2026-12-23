@@ -205,3 +205,8 @@ kuromi=(x,y,t,p)=>{kuromi42(x,y,t,p);y=Math.round(y+Math.sin(t*2+1));E(x,y+1,6,3
 const kitty42=kitty;
 kitty=(x,y,t,p)=>{kitty42(x,y,t,p);y=Math.round(y+Math.sin(t*2));E(x,y,6,3.5,'#ffffff')};
 </script>
+<script>
+// v42b: camada final dos rostos sobre a cena
+const frame42=frame;
+frame=function(t){frame42(t);const yk=104+bob(t,2)+Math.round(Math.sin(t*2+1)),yt=104+bob(t,0)+Math.round(Math.sin(t*2));E(120,yk+1,6.5,3.6,'#fff7f7');L(115.5,yk-1,118,yk+1,1.2,OLHO);L(118,yk+1,122.5,yk+1,1.2,OLHO);L(122.5,yk+1,124.5,yk-1.5,1.2,OLHO);poly([[120.8,yk+1],[122.8,yk+1],[121.8,yk+4.4]],'#ffffff');L(120.8,yk+1,121.8,yk+4.4,.8,OLHO);L(122.8,yk+1,121.8,yk+4.4,.8,OLHO);E(174,yt,6.5,3.8,'#ffffff')};
+</script>
