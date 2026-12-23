@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Piquenique pixel — gatinho cinza, Kuromi e Hello Kitty</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;background:#e3f0e0;font-family:system-ui,sans-serif}canvas{width:min(94vw,720px);height:auto;image-rendering:pixelated;border-radius:18px;box-shadow:0 12px 36px rgba(60,80,50,.28)}button{border:0;border-radius:999px;padding:10px 18px;background:#7c5cbf;color:#fff;font-weight:700;cursor:pointer}</style></head><body>
-<canvas id="c" width="240" height="180" aria-label="gatinho cinza, Kuromi e Hello Kitty em um piquenique pixelado, com cabana à esquerda e árvore de flores rosas à direita"></canvas>
+<canvas id="c" width="240" height="180" aria-label="gatinho cinza, Kuromi e Hello Kitty em um piquenique pixelado, com cabana à esquerda e árvore verde à direita"></canvas>
 <button id="b" type="button">Baixar vídeo</button>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d'),LOOP=8.5,TAU=Math.PI*2;g.imageSmoothingEnabled=false;
@@ -13,7 +13,7 @@ function L(x1,y1,x2,y2,w,k){g.strokeStyle=k;g.lineWidth=w;g.lineCap='square';g.b
 function olho(x,y,p,s){if(p)R(x-1,y,2,1,'#2f2a33');else{R(x+s,y-3,1,1,'#2f2a33');R(x+2*s,y-2,1,1,'#2f2a33');R(x,y-1,1,3,'#2f2a33')}}
 function coracao(x,y,k){R(x-3,y-2,3,3,k);R(x+1,y-2,3,3,k);poly([[x-3,y],[x+4,y],[x,y+5]],k);R(x-2,y-1,1,1,'#fff')}
 let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-const flores=Array.from({length:130},()=>[140+rnd()*100,rnd()*42,2+rnd()*4|0,['#7fb069','#a8d8c8','#5f9e5f','#fbd0dd'][rnd()*4|0]]);
+const flores=Array.from({length:130},()=>[140+rnd()*100,rnd()*42,2+rnd()*4|0,['#7fb069','#a8d8c8','#5f9e5f','#d9e8a3'][rnd()*4|0]]);
 const folhas=Array.from({length:16},()=>[148+rnd()*88,4+rnd()*36]);
 const grama=Array.from({length:240},()=>[rnd()*240,70+rnd()*110]);
 const petalas=Array.from({length:28},()=>[rnd()*240,rnd(),1+(rnd()*2|0),rnd()*TAU]);
