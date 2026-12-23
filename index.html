@@ -196,3 +196,12 @@ kitty=(x,y,t,p)=>{kitty40(x,y,t,p);y=Math.round(y+Math.sin(t*2));E(x-12,y-3,3.5,
 const kuromi40b=kuromi;
 kuromi=(x,y,t,p)=>{kuromi40b(x,y,t,p);y=Math.round(y+Math.sin(t*2+1));E(x-13.2,y-1,1.2,2.2,'#2b2333');E(x+13.2,y-1,1.2,2.2,'#2b2333')};
 </script>
+<script>
+// v42: sorriso original - Hello Kitty sem boca, Kuromi com sorriso travesso e presinha; gato em tamanho normal
+const gatinho42=gatinho;
+gatinho=(x,y,t,p)=>{escala(x,.78,y+29);gatinho42(x,y,t,p);g.restore()};
+const kuromi42=kuromi;
+kuromi=(x,y,t,p)=>{kuromi42(x,y,t,p);y=Math.round(y+Math.sin(t*2+1));E(x,y+1,6,3.2,'#fff7f7');L(x-4.5,y-1,x-2,y+1,1.2,OLHO);L(x-2,y+1,x+2.5,y+1,1.2,OLHO);L(x+2.5,y+1,x+4.5,y-1.5,1.2,OLHO);poly([[x+.8,y+1],[x+2.8,y+1],[x+1.8,y+4.2]],'#ffffff');L(x+.8,y+1,x+1.8,y+4.2,.8,OLHO);L(x+2.8,y+1,x+1.8,y+4.2,.8,OLHO)};
+const kitty42=kitty;
+kitty=(x,y,t,p)=>{kitty42(x,y,t,p);y=Math.round(y+Math.sin(t*2));E(x,y,6,3.5,'#ffffff')};
+</script>
