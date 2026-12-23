@@ -46,12 +46,12 @@ g.save();g.translate(120,144);g.rotate(-.1);g.beginPath();g.rect(-112,-27,224,54
 for(let y=0;y<6;y++)for(let x=0;x<16;x++)R(-112+x*14,-27+y*9,14,9,(x+y)%2?'#fff3e2':'#f4b8c1');
 g.restore();
 }
-function escala(x,f,fonte){g.save();g.translate(x,fonte);g.scale(f,f);g.translate(-x,-fonte);}
-function gatinho(x,y,t,p){escala(x,.72,y+27);
-L(x+10,y+20,x+19,y+16,3,'#9aa3ad');L(x+19,y+16,x+20,y+10,3,'#9aa3ad');
-O(x,y+14,13,11,'#cfd4da');O(x,y+16,8,7,'#fff');
-O(x-13,y+9,6,7,'#cfd4da');O(x+13,y+9,6,7,'#cfd4da');
-O(x-8,y+24,7,4,'#9aa3ad');O(x+8,y+24,7,4,'#9aa3ad');
+function escala(x,f,fonte,fy){g.save();g.translate(x,fonte);g.scale(f,fy||f);g.translate(-x,-fonte);}
+function gatinho(x,y,t,p){escala(x,.54,y+27);
+L(x+8,y+25,x+18,y+26,3,'#9aa3ad');L(x+18,y+26,x+20,y+22,3,'#9aa3ad');
+O(x-9,y+22,5,5,'#cfd4da');O(x+9,y+22,5,5,'#cfd4da');O(x,y+15,10,12,'#cfd4da');O(x,y+17,6,8,'#fff');
+O(x-4,y+19,3,7,'#cfd4da');O(x+4,y+19,3,7,'#cfd4da');
+O(x-11,y+26,6,3,'#9aa3ad');O(x+11,y+26,6,3,'#9aa3ad');O(x-4,y+26,3,2,'#9aa3ad');O(x+4,y+26,3,2,'#9aa3ad');
 poly([[x-14,y-14],[x-15,y-25],[x-5,y-19]],MAR);poly([[x-13,y-15],[x-14,y-23],[x-7,y-19]],'#cfd4da');poly([[x-12,y-16],[x-13,y-21],[x-9,y-18]],'#e8edf2');
 poly([[x+14,y-14],[x+15,y-25],[x+5,y-19]],MAR);poly([[x+13,y-15],[x+14,y-23],[x+7,y-19]],'#cfd4da');poly([[x+12,y-16],[x+13,y-21],[x+9,y-18]],'#e8edf2');
 O(x,y-9,15,13,'#cfd4da');
@@ -61,24 +61,24 @@ olho(x-6,y-9,p,-1);olho(x+6,y-9,p,1);
 poly([[x-2,y-5],[x+2,y-5],[x,y-2]],'#e7548c');L(x,y-2,x-3,y,1,OLHO);L(x,y-2,x+3,y,1,OLHO);
 poly([[x-13,y-23],[x-20,y-27],[x-19,y-19]],'#a8d8c8');poly([[x-13,y-23],[x-7,y-27],[x-8,y-19]],'#a8d8c8');E(x-13,y-23,2,2,'#7fb8a4');
 g.restore();}
-function kuromi(x,y,t,p){escala(x,.92,y+27);
+function kuromi(x,y,t,p){escala(x,.68,y+27,.92);
 L(x+12,y+19,x+21,y+16,2,'#2b2433');L(x+21,y+16,x+23,y+10,2,'#2b2433');poly([[x+23,y+3],[x+28,y+11],[x+19,y+11]],'#2b2433');
 poly([[x-8,y-18],[x-19,y-32],[x-16,y-12]],MAR);poly([[x-9,y-18],[x-17,y-29],[x-15,y-14]],'#2b2433');poly([[x-11,y-19],[x-15,y-26],[x-14,y-16]],'#b79ced');
 poly([[x+8,y-18],[x+19,y-32],[x+16,y-12]],MAR);poly([[x+9,y-18],[x+17,y-29],[x+15,y-14]],'#2b2433');poly([[x+11,y-19],[x+15,y-26],[x+14,y-16]],'#b79ced');
-O(x,y+13,14,12,'#8b5cf6');O(x,y+16,8,7,'#fff');coracao(x,y+11,'#fff');
-O(x-14,y+8,6,7,'#2b2433');O(x+14,y+8,6,7,'#2b2433');
-O(x-8,y+24,7,4,'#2b2433');O(x+8,y+24,7,4,'#2b2433');
+O(x,y+13,12,12,'#8b5cf6');O(x,y+16,7,7,'#fff');coracao(x,y+11,'#fff');
+O(x-12,y+8,4,7,'#2b2433');O(x+12,y+8,4,7,'#2b2433');
+O(x-7,y+24,6,4,'#2b2433');O(x+7,y+24,6,4,'#2b2433');
 O(x,y-10,16,14,'#2b2433');O(x,y-5,12,10,'#fff');
 E(x,y-18,4,3,'#fff');R(x-2,y-16,5,2,'#fff');E(x-2,y-18,1,1,OLHO);E(x+2,y-18,1,1,OLHO);R(x,y-16,1,2,'#2b2433');
 olho(x-6,y-8,p,-1);olho(x+6,y-8,p,1);
 E(x,y-4,1,1,'#8b5cf6');L(x-3,y,x+3,y-1,1,OLHO);poly([[x+1,y],[x+4,y-1],[x+2,y+3]],'#fff');
 g.restore();}
-function kitty(x,y,t,p){escala(x,.92,y+27);
+function kitty(x,y,t,p){escala(x,.68,y+27,.92);
 poly([[x-14,y-14],[x-15,y-25],[x-5,y-19]],MAR);poly([[x-13,y-15],[x-14,y-23],[x-7,y-19]],'#fff');
 poly([[x+14,y-14],[x+15,y-25],[x+5,y-19]],MAR);poly([[x+13,y-15],[x+14,y-23],[x+7,y-19]],'#fff');
-O(x,y+13,14,12,'#f78fb8');O(x,y+16,8,7,'#fff');coracao(x,y+11,'#e7548c');
-O(x-14,y+8,6,7,'#fff');O(x+14,y+8,6,7,'#fff');
-O(x-8,y+24,7,4,'#e7548c');O(x+8,y+24,7,4,'#e7548c');
+O(x,y+13,12,12,'#f78fb8');O(x,y+16,7,7,'#fff');coracao(x,y+11,'#e7548c');
+O(x-12,y+8,4,7,'#fff');O(x+12,y+8,4,7,'#fff');
+O(x-7,y+24,6,4,'#e7548c');O(x+7,y+24,6,4,'#e7548c');
 O(x,y-10,16,13,'#fff');
 E(x-11,y-3,4,2,'#f7a8b8');E(x+11,y-3,4,2,'#f7a8b8');
 if(p){R(x-9,y-10,4,1,OLHO);R(x+5,y-10,4,1,OLHO)}else{E(x-7,y-10,1,2,OLHO);E(x+7,y-10,1,2,OLHO)}
@@ -93,7 +93,7 @@ function frame(t){
 cenario(t);cabana(t);toalha();
 const bob=(t,o)=>Math.round(Math.sin(t*2.2+o)*1.5);
 const pisca=(t,o)=>(t+o)%3.4<.14;
-gatinho(62,100+bob(t,4),t,pisca(t,2.1));
+gatinho(62,106,t,pisca(t,2.1));
 kuromi(120,104+bob(t,2),t,pisca(t,1.2));
 kitty(174,104+bob(t,0),t,pisca(t,0));
 cupcake(88,146,'#f7a8b8');cupcake(106,150,'#fff3e2');cupcake(140,150,'#b8a9e8');cupcake(156,146,'#a8d8c8');
