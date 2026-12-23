@@ -46,7 +46,7 @@ g.save();g.translate(120,144);g.rotate(-.1);g.beginPath();g.rect(-112,-27,224,54
 for(let y=0;y<6;y++)for(let x=0;x<16;x++)R(-112+x*14,-27+y*9,14,9,(x+y)%2?'#fff3e2':'#f4b8c1');
 g.restore();
 }
-function escala(x,y,f,fonte){g.save();g.translate(x,fonte);g.scale(f,f);g.translate(-x,-fonte);}
+function escala(x,f,fonte){g.save();g.translate(x,fonte);g.scale(f,f);g.translate(-x,-fonte);}
 function gatinho(x,y,t,p){escala(x,.72,y+27);
 L(x+10,y+20,x+19,y+16,3,'#9aa3ad');L(x+19,y+16,x+20,y+10,3,'#9aa3ad');
 O(x,y+14,13,11,'#cfd4da');O(x,y+16,8,7,'#fff');
