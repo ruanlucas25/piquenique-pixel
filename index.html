@@ -1,34 +1,38 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piquenique Pixel</title><style>html,body{margin:0;height:100%;background:#dff3d8;overflow:hidden}canvas{width:100vw;height:100dvh;display:block;image-rendering:pixelated}</style>
-<canvas id=c width=540 height=960></canvas><script>
-const cv=document.getElementById('c'),x=cv.getContext('2d');x.scale(3,3);x.imageSmoothingEnabled=false;
+<canvas id=c width=720 height=1280></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.scale(4,4);x.imageSmoothingEnabled=false;
 function px(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
 function circ(a,b,r,col){x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
 function frame(now){const t=now/1000;
-// ceu e grama
-px(0,0,180,320,'#dff3d8');px(0,190,180,130,'#8fd07a');
-// cerejeira
-px(138,90,10,110,'#7a4a2a');circ(143,70,42,'#ffb7d5');circ(115,85,28,'#ffc7e0');circ(168,88,26,'#ff9fc6');
-// tenda rosa
-px(18,150,70,55,'#ffd6e8');px(14,145,78,10,'#ff9fc6');
-// toalha xadrez
-for(let i=0;i<8;i++)for(let j=0;j<4;j++)px(28+i*16,232+j*14,16,14,(i+j)%2?'#fff':'#ff8fb8');
-// Hello Kitty
-circ(72,205,20,'#fff');px(56,188,8,12,'#fff');px(80,188,8,12,'#fff');circ(88,188,7,'#ff5f9e');circ(95,188,7,'#ff5f9e');
-px(64,203,3,5,'#111');px(78,203,3,5,'#111');px(70,210,5,3,'#ffd23f');
-px(58,224,28,20,'#ff8fb8');px(50,208,10,2,'#111');px(86,208,10,2,'#111');px(50,214,10,2,'#111');px(86,214,10,2,'#111');
-// My Melody
-circ(118,208,18,'#fff');px(100,186,10,26,'#ff9fc6');px(126,186,10,26,'#ff9fc6');circ(118,190,14,'#ffb7d5');
-px(110,206,3,5,'#111');px(123,206,3,5,'#111');px(116,213,4,3,'#ff8fb8');
-px(104,226,28,18,'#ffd6e8');
+const g=x.createLinearGradient(0,0,0,320);g.addColorStop(0,'#eaf7e2');g.addColorStop(1,'#cdeec0');x.fillStyle=g;x.fillRect(0,0,180,320);
+px(0,195,180,125,'#7fc96a');for(let i=0;i<120;i++)px((i*37)%180,200+(i*53)%115,2,4,i%2?'#5da84e':'#9be08a');
+// cerejeira detalhada
+px(140,95,9,105,'#6b3f22');px(132,120,18,6,'#6b3f22');
+for(let i=0;i<70;i++){const a=i*2.4,r=12+(i%5)*9;circ(143+Math.cos(a)*r,68+Math.sin(a)*r*.7,9,i%3?'#ffb7d5':'#ff9fc6')}
+for(let i=0;i<40;i++)circ(120+(i*29)%70,42+(i*17)%55,3,'#fff0f6');
+// tenda renda
+px(16,152,72,52,'#ffd6e8');px(12,146,80,9,'#ff8fb8');for(let i=0;i<10;i++)circ(18+i*8,156,4,'#fff');px(42,168,20,36,'#fff0f6');
+// toalha
+for(let i=0;i<8;i++)for(let j=0;j<4;j++)px(26+i*16,234+j*14,16,14,(i+j)%2?'#fff':'#ff7fae');
+px(26,234,128,3,'#ff5f9e');
+// kitty detalhada
+circ(72,206,21,'#fff');x.strokeStyle='#333';x.lineWidth=1.2;x.beginPath();x.arc(72,206,21,0,7);x.stroke();
+px(54,188,9,13,'#fff');px(81,188,9,13,'#fff');circ(89,189,8,'#ff5f9e');circ(97,189,8,'#ff5f9e');circ(93,189,4,'#ff2e7e');
+px(63,204,3,6,'#111');px(78,204,3,6,'#111');px(70,211,5,3,'#ffd23f');
+[[48,206],[48,212],[88,206],[88,212]].forEach(([a,b])=>px(a,b,12,1.6,'#111'));
+px(57,225,30,20,'#ff7fae');px(57,225,30,5,'#fff');circ(72,235,5,'#ff2e7e');px(60,245,9,7,'#fff');px(76,245,9,7,'#fff');
+// melody
+circ(119,209,19,'#fff');x.strokeStyle='#333';x.beginPath();x.arc(119,209,19,0,7);x.stroke();
+px(100,184,11,30,'#ff9fc6');px(127,184,11,30,'#ff9fc6');circ(119,191,15,'#ffb7d5');circ(132,188,6,'#7fd4ff');
+px(111,207,3,6,'#111');px(124,207,3,6,'#111');px(117,214,4,3,'#ff8fb8');circ(108,214,4,'#ffc7e0');circ(130,214,4,'#ffc7e0');
+px(104,227,30,19,'#ffd6e8');px(104,227,30,5,'#fff');
 // gatinho
-circ(42,238,10,'#fff');px(34,230,5,7,'#fff');px(46,230,5,7,'#fff');px(40,236,2,3,'#111');px(46,236,2,3,'#111');px(48,242,8,5,'#ff9a3d');
+circ(42,240,11,'#fff');px(33,231,6,8,'#fff');px(46,231,6,8,'#fff');px(39,238,2,3,'#111');px(45,238,2,3,'#111');px(48,244,10,6,'#ff9a3d');px(30,248,22,8,'#fff');
 // bolinhos
-[62,84,106,128].forEach(bx=>{px(bx,252,12,8,'#fff');px(bx+2,248,8,5,'#ff8fb8');circ(bx+6,247,3,'#ff3355')});
-// petalas
-for(let i=0;i<28;i++){const sx=(i*37+Math.sin(t+i)*10+180)%180,sy=(i*53+t*18)%320;px(sx,sy,4,3,'#ffb7d5')}
-// bolhas
-for(let i=0;i<14;i++){const bx=(i*61+t*10)%180,by=300-((i*43+t*16)%300);x.strokeStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(bx,by,4+(i%3)*2,0,7);x.stroke()}
+[60,82,104,126].forEach(bx=>{px(bx,254,13,9,'#fff');px(bx+2,250,9,5,'#ff8fb8');circ(bx+6,249,3,'#ff3355');px(bx,263,13,2,'#d9d9d9')});
+// petalas e bolhas
+for(let i=0;i<36;i++){const sx=(i*37+Math.sin(t+i)*12+180)%180,sy=(i*53+t*20)%320;px(sx,sy,5,3,'#ffb7d5')}
+for(let i=0;i<16;i++){const bx=(i*61+t*11)%180,by=310-((i*43+t*18)%310);x.strokeStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(bx,by,4+(i%3)*2,0,7);x.stroke()}
 requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script>
-<!-- detalhe: contorno, bigodes, arvore com flores, tenda renda, grama -->
