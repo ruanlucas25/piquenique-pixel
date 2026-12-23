@@ -25,10 +25,10 @@ const O=(x,y,rx,ry,k,l='#6b3f3a')=>{E(x,y,rx+1,ry+1,l);E(x,y,rx,ry,k)};
 function poly(p,k){g.fillStyle=k;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()}
 function linha(x1,y1,x2,y2,k){const n=Math.max(Math.abs(x2-x1),Math.abs(y2-y1),1);for(let i=0;i<=n;i++)R(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n,1,1,k)}
 let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-const copa=Array.from({length:150},()=>[rnd()*W,Math.pow(rnd(),1.4)*74,2+rnd()*5|0,['#ef7fae','#f6a3c2','#ffd3e2','#e55f96','#fff0f5'][rnd()*5|0]]);
+const copa=Array.from({length:280},()=>[rnd()*W,Math.pow(rnd(),1.4)*74,1+rnd()*3|0,['#ef7fae','#f6a3c2','#ffd3e2','#e55f96','#fff0f5'][rnd()*5|0]]);
 const grama=Array.from({length:340},()=>[rnd()*W,rnd()]);
 const flores=Array.from({length:90},()=>[rnd()*W,rnd(),['#fff','#ffd166','#ff8fb5','#c39bd3'][rnd()*4|0]]);
-const petalas=Array.from({length:30},()=>[rnd()*W,rnd(),1+(rnd()*2|0),rnd()*TAU]);
+const petalas=Array.from({length:16},()=>[rnd()*W,rnd(),1+(rnd()*2|0),rnd()*TAU]);
 function olhos(x1,x2,y,t){const p=t%3.4;if(p<0.26){[x1,x2].forEach(x=>{R(x-3,y-1,2,1,'#3a2430');R(x-1,y,3,1,'#3a2430');R(x+2,y-1,2,1,'#3a2430')})}else{[x1,x2].forEach(x=>{R(x-1,y-2,2,4,'#3a2430');R(x-1,y-2,1,1,'#fff')})}}
 function laco(x,y,k,esc=1){poly([[x,y],[x-9*esc,y-6*esc],[x-9*esc,y+6*esc]],k);poly([[x,y],[x+9*esc,y-6*esc],[x+9*esc,y+6*esc]],k);O(x,y,3*esc,3*esc,k);R(x-1,y-1,2,2,'#ffd3e2')}
 function cupcake(x,y,k){poly([[x-7,y],[x+7,y],[x+5,y+10],[x-5,y+10]],'#e8a15c');for(let i=-4;i<6;i+=3)R(x+i,y+1,1,8,'#c97e3d');E(x,y-2,7,4,k);E(x-3,y-5,4,3,k);E(x+3,y-5,4,3,'#fff');R(x-1,y-10,2,3,'#7cb96a');O(x,y-11,2,2,'#e63950')}
@@ -111,7 +111,7 @@ function desenha(t){
  cupcake(152,bt+64,'#ff8fb5');cupcake(164,bt+86,'#b388eb');cupcake(24,bt+100,'#7ec8f2');
  E(150,bt+104,13,5,'#fff');E(150,bt+102,10,4,'#ffd9e6');for(let i=0;i<6;i++)O(142+i*3.4,bt+101-(i%2)*2,2,2,i%2?'#ef476f':'#fff');
  gatinho(90,bt+58,t);
- flores.forEach(([x,p,k],i)=>{const y=hy+14+p*(H-hy-20);if(y>bt-4&&x>4&&x<176&&p<.86)return;const sw=Math.round(Math.sin(t*2+i)*1);R(x,y,1,4,'#4c8a4e');R(x-2+sw,y-2,2,2,k);R(x+1+sw,y-2,2,2,k);R(x-1+sw,y-3,2,2,k);R(x-1+sw,y-1,2,2,'#ffd166')});
+ flores.forEach(([x,p,k],i)=>{const y=hy+14+p*(H-hy-20);if(y>bt-60)return;const sw=Math.round(Math.sin(t*2+i)*1);R(x,y,1,4,'#4c8a4e');R(x-2+sw,y-2,2,2,k);R(x+1+sw,y-2,2,2,k);R(x-1+sw,y-3,2,2,k);R(x-1+sw,y-1,2,2,'#ffd166')});
  petalas.forEach(([x,p,r,f])=>{const y=((p*H+t*16)%(H+10))-5,xx=x+Math.sin(t*1.6+f)*9;E(xx,y,r+1,r,'#ffb3c9')});
  borboleta(t);
 }
