@@ -210,3 +210,40 @@ kitty=(x,y,t,p)=>{kitty42(x,y,t,p);y=Math.round(y+Math.sin(t*2));E(x,y,6,3.5,'#f
 const frame42=frame;
 frame=function(t){frame42(t);const yk=104+bob(t,2)+Math.round(Math.sin(t*2+1)),yt=104+bob(t,0)+Math.round(Math.sin(t*2));E(120,yk+1,6.5,3.6,'#fff7f7');L(115.5,yk-1,118,yk+1,1.2,OLHO);L(118,yk+1,122.5,yk+1,1.2,OLHO);L(122.5,yk+1,124.5,yk-1.5,1.2,OLHO);poly([[120.8,yk+1],[122.8,yk+1],[121.8,yk+4.4]],'#ffffff');L(120.8,yk+1,121.8,yk+4.4,.8,OLHO);L(122.8,yk+1,121.8,yk+4.4,.8,OLHO);E(174,yt,6.5,3.8,'#ffffff')};
 </script>
+<script>
+// v43: leve, sem travar - personagens, comidas e borboletas viram sprites em cache
+// (desenhados uma unica vez e reaproveitados) e a animacao roda a 30 fps.
+// Antes eram milhares de fillRect por quadro a 60 fps, o que travava no celular.
+const cache43=new Map();
+function sprite43(chave,x,y,desenhar,dy){
+  let cv=cache43.get(chave);
+  if(!cv){
+    cv=document.createElement('canvas');cv.width=256;cv.height=288;
+    const antes=g;g=cv.getContext('2d');
+    g.setTransform(4,0,0,4,-4*(x-24),-4*(y-38));
+    g.imageSmoothingEnabled=false;
+    desenhar();g=antes;
+    cache43.set(chave,cv);
+  }
+  g.imageSmoothingEnabled=false;
+  g.drawImage(cv,x-24,y-38+(dy||0),64,72);
+}
+const gatinho43=gatinho,kuromi43=kuromi,kitty43=kitty;
+const cupcake43=cupcake,cesta43=cesta,suco43=suco,frutas43=frutas,sanduiche43=sanduiche,borboleta43=borboleta;
+gatinho=(x,y,t,p)=>sprite43('g'+pisca39(t,2.1),x,y,()=>gatinho43(x,y,t,p));
+kuromi=(x,y,t,p)=>{const dy=Math.round(Math.sin(t*2+1));
+  sprite43('k'+pisca39(t,0)+','+Math.round(Math.sin(t*3)*2),x,y,()=>kuromi43(x,y-dy,t,p),dy)};
+kitty=(x,y,t,p)=>{const dy=Math.round(Math.sin(t*2));
+  sprite43('t'+pisca39(t,1.05),x,y,()=>kitty43(x,y-dy,t,p),dy)};
+cupcake=(x,y,k)=>sprite43('c'+x+','+y+','+k,x,y,()=>cupcake43(x,y,k));
+cesta=(x,y)=>sprite43('ce'+x+','+y,x,y,()=>cesta43(x,y));
+suco=(x,y)=>sprite43('s'+x+','+y,x,y,()=>suco43(x,y));
+frutas=(x,y)=>sprite43('f'+x+','+y,x,y,()=>frutas43(x,y));
+sanduiche=(x,y)=>sprite43('sa'+x+','+y,x,y,()=>sanduiche43(x,y));
+borboleta=(x,y,t,k)=>{x=Math.round(x);y=Math.round(y);
+  sprite43('b'+k+Math.round(Math.abs(Math.sin(t*7+x*0.3))*6),x,y,()=>borboleta43(x,y,t,k))};
+const frame43=frame;let ultimo43=0;
+frame=function(t){const agora=performance.now();
+  if(ultimo43&&agora-ultimo43<32)return;
+  ultimo43=agora;frame43(t)};
+</script>
