@@ -312,3 +312,41 @@ borboleta=function(x,y,t,k){const fase=k==='#f7a8b8'?0:k==='#b79ced'?4.2:2.1;con
 // v44d: corpo e antenas fininhos, asas sempre abertas
 borboleta=function(x,y,t,k){const fase=k==='#f7a8b8'||k==='#ff8fb8'?0:k==='#b79ced'?4.2:2.1;const f=0.88+0.12*Math.sin(t*5.5+fase);const c2=fase===0?'#ffd0de':k==='#b79ced'?'#e6ddff':'#d8b6ff';const esc='#3a2b4a',cx=18,cy=15;const antes=g;g=telaBorboleta44.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,144,120);g.setTransform(4,0,0,4,0,0);g.imageSmoothingEnabled=false;for(const s of[-1,1]){poly([[cx+s*1,cy-1],[cx+s*14*f,cy-8],[cx+s*14*f,cy-1],[cx+s*6*f,cy+2]],esc);poly([[cx+s*1.5*f,cy-1.8],[cx+s*13*f,cy-7.4],[cx+s*13*f,cy-1.6],[cx+s*5.5*f,cy+0.8]],k);poly([[cx+s*1,cy+2],[cx+s*10*f,cy+5],[cx+s*10*f,cy+10],[cx+s*3*f,cy+7]],esc);poly([[cx+s*1.5*f,cy+3],[cx+s*9*f,cy+5.6],[cx+s*9*f,cy+9.2],[cx+s*3*f,cy+7]],c2);E(cx+s*8*f,cy-4.6,0.7,0.7,'#fff');E(cx+s*5.5*f,cy+6.6,0.7,0.7,k);}E(cx,cy,0.9,5.5,esc);L(cx-0.5,cy-5,cx-3.5,cy-10.5,0.7,esc);L(cx+0.5,cy-5,cx+3.5,cy-10.5,0.7,esc);E(cx-3.5,cy-10.5,0.7,0.7,esc);E(cx+3.5,cy-10.5,0.7,0.7,esc);g=antes;g.imageSmoothingEnabled=true;g.drawImage(telaBorboleta44,x-cx,y-cy,36,30);g.imageSmoothingEnabled=false;};
 </script>
+<script>
+// v45: borboletas sem piscar de verdade. As versoes anteriores redesenhavam
+// as asas a cada quadro, em posicao fracionaria e com suavizacao ligada:
+// as bordas tremulavam (piscavam) a 60 quadros por segundo. Agora cada
+// borboleta e pre-renderizada uma unica vez em 3 passos discretos de asa
+// (sprite em cache) e desenhada em posicao inteira, sem suavizacao.
+const spritesBorboleta45=new Map();
+function spriteBorboleta45(k,passo){
+  const chave=k+'|'+passo;
+  let tela=spritesBorboleta45.get(chave);
+  if(tela)return tela;
+  tela=document.createElement('canvas');tela.width=144;tela.height=120;
+  const f=[0.8,0.9,1][passo];
+  const c2=k==='#f7a8b8'||k==='#ff8fb8'?'#ffd0de':k==='#b79ced'?'#e6ddff':'#d8b6ff';
+  const esc='#3a2b4a',cx=18,cy=15;
+  const antes=g;g=tela.getContext('2d');
+  g.setTransform(4,0,0,4,0,0);g.imageSmoothingEnabled=false;
+  for(const s of[-1,1]){
+    poly([[cx+s*1,cy-1],[cx+s*14*f,cy-8],[cx+s*14*f,cy-1],[cx+s*6*f,cy+2]],esc);
+    poly([[cx+s*1.5*f,cy-1.8],[cx+s*13*f,cy-7.4],[cx+s*13*f,cy-1.6],[cx+s*5.5*f,cy+0.8]],k);
+    poly([[cx+s*1,cy+2],[cx+s*10*f,cy+5],[cx+s*10*f,cy+10],[cx+s*3*f,cy+7]],esc);
+    poly([[cx+s*1.5*f,cy+3],[cx+s*9*f,cy+5.6],[cx+s*9*f,cy+9.2],[cx+s*3*f,cy+7]],c2);
+    E(cx+s*8*f,cy-4.6,1,1,'#fff');E(cx+s*5.5*f,cy+6.6,1,1,k);
+  }
+  E(cx,cy,1.6,6,esc);
+  L(cx-1,cy-5,cx-4,cy-11,1,esc);L(cx+1,cy-5,cx+4,cy-11,1,esc);
+  E(cx-4,cy-11,1.1,1.1,esc);E(cx+4,cy-11,1.1,1.1,esc);
+  g=antes;
+  spritesBorboleta45.set(chave,tela);
+  return tela;
+}
+borboleta=function(x,y,t,k){
+  const fase=k==='#f7a8b8'||k==='#ff8fb8'?0:k==='#b79ced'?4.2:2.1;
+  const passo=Math.round((Math.sin(t*6+fase)+1)/2*2);
+  g.imageSmoothingEnabled=false;
+  g.drawImage(spriteBorboleta45(k,passo),Math.round(x)-18,Math.round(y)-15,36,30);
+};
+</script>
