@@ -149,3 +149,12 @@ const toalhaV35=toalha;
 toalha=function(){toalhaV35();R(0,170,240,10,'#4f9a55');R(0,116,8,64,'#4f9a55');R(232,116,8,64,'#4f9a55');for(let x=5;x<240;x+=9)florRosa(x,175,2,x%18<9?'#ff8fb8':'#f45f9b');for(let y=122;y<170;y+=9){florRosa(4,y,2,'#ff8fb8');florRosa(236,y+4,2,'#f45f9b')}};
 </script>
 </body></html>
+<script>
+// v37: Hello Kitty e Kuromi menores, gatinho fofo em destaque, pelucia pixelada bem nitida (sem suavizacao)
+const pc37=document.createElement('canvas');pc37.width=192;pc37.height=144;
+function pelucia37(desenho){const antes=g;g=pc37.getContext('2d');g.setTransform(.8,0,0,.8,0,0);g.clearRect(0,0,240,180);g.imageSmoothingEnabled=false;desenho();g=antes;g.save();g.imageSmoothingEnabled=false;g.drawImage(pc37,0,0,240,180);g.restore()}
+kuromi=(x,y,t,p)=>pelucia37(()=>{escala(x,.95,y+27);kuromiOriginal(x,y,t,p);g.restore();E(x-11,y+2,3,2,'#ffb7d5');E(x+11,y+2,3,2,'#ffb7d5')});
+kitty=(x,y,t,p)=>pelucia37(()=>{escala(x,.95,y+27);kittyOriginal(x,y,t,p);g.restore();E(x-12,y-2,3,2,'#ffb7d5');E(x+12,y-2,3,2,'#ffb7d5')});
+const gatinhoV36=gatinho;
+gatinho=(x,y,t,p)=>pelucia37(()=>{escala(x,1.28,y+27);gatinhoV36(x,y,t,p);g.restore();E(x-10,y+20,3,2,'#ff9fc6');E(x+10,y+20,3,2,'#ff9fc6');if(!p){E(x-7,y+14,1,1,'#fff');E(x+7,y+14,1,1,'#fff')}});
+</script>
