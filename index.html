@@ -87,7 +87,7 @@ L(x-17,y-11,x-11,y-9,1,OLHO);L(x-17,y-6,x-11,y-6,1,OLHO);L(x-16,y-1,x-11,y-3,1,O
 L(x+17,y-11,x+11,y-9,1,OLHO);L(x+17,y-6,x+11,y-6,1,OLHO);L(x+16,y-1,x+11,y-3,1,OLHO);
 poly([[x+13,y-23],[x+5,y-28],[x+6,y-18]],'#e7548c');poly([[x+13,y-23],[x+21,y-28],[x+20,y-18]],'#e7548c');E(x+13,y-23,3,3,'#f78fb8');
 g.restore();}
-function cupcake(x,y,k){R(x-5,y,10,8,'#d99a5b');R(x-5,y,10,2,'#b97a45');E(x,y-2,6,4,k);E(x,y-6,3,2,k);E(x,y-9,2,2,'#d6455b');R(x-1,y-12,2,3,'#5f9e6e')}
+function cupcake(x,y,k){R(x-5,y,10,8,'#d99a5b');R(x-5,y,10,2,'#b97a45');E(x,y-2,6,4,k);E(x,y-6,3,2,k);[[-4,-3,'#e7548c'],[-2,-1,'#f59e0b'],[0,-4,'#8b5cf6'],[3,-3,'#2f9e6e'],[4,-1,'#e7548c'],[-1,-6,'#f59e0b'],[2,-6,'#8b5cf6'],[-3,-5,'#2f8fd0']].forEach(([dx,dy,c],i)=>L(x+dx,y+dy,x+dx+(i%2?1:-1),y+dy+1,1,c));E(x,y-9,2,2,'#d6455b');R(x-1,y-12,2,3,'#5f9e6e')}
 function borboleta(x,y,t,k){const f=Math.round(Math.sin(t*10+x)*2);E(x-4,y-f,4,3,k);E(x+4,y-f,4,3,k);E(x-3,y+3,3,2,k);E(x+3,y+3,3,2,k);R(x-1,y-3,2,8,OLHO);L(x,y-3,x-3,y-7,1,OLHO);L(x,y-3,x+3,y-7,1,OLHO)}
 let fundoPronto=false;function fundo(){if(fundoPronto)return;const atual=g;g=bg.getContext('2d',{alpha:false});g.scale(4,4);g.imageSmoothingEnabled=false;cenario(0);cabana(0);toalha();g=atual;fundoPronto=true}function frame(t){
 fundo();g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.restore();
