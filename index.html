@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piquenique Pixel</title><style>html,body{margin:0;height:100%;background:#dff3d8;overflow:hidden}canvas{width:100vw;height:100dvh;display:block;image-rendering:pixelated}</style>
+<canvas id=c width=540 height=960></canvas><script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');x.scale(3,3);x.imageSmoothingEnabled=false;
+function px(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
+function circ(a,b,r,col){x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+function frame(now){const t=now/1000;
+// ceu e grama
+px(0,0,180,320,'#dff3d8');px(0,190,180,130,'#8fd07a');
+// cerejeira
+px(138,90,10,110,'#7a4a2a');circ(143,70,42,'#ffb7d5');circ(115,85,28,'#ffc7e0');circ(168,88,26,'#ff9fc6');
+// tenda rosa
+px(18,150,70,55,'#ffd6e8');px(14,145,78,10,'#ff9fc6');
+// toalha xadrez
+for(let i=0;i<8;i++)for(let j=0;j<4;j++)px(28+i*16,232+j*14,16,14,(i+j)%2?'#fff':'#ff8fb8');
+// Hello Kitty
+circ(72,205,20,'#fff');px(56,188,8,12,'#fff');px(80,188,8,12,'#fff');circ(88,188,7,'#ff5f9e');circ(95,188,7,'#ff5f9e');
+px(64,203,3,5,'#111');px(78,203,3,5,'#111');px(70,210,5,3,'#ffd23f');
+px(58,224,28,20,'#ff8fb8');
+// My Melody
+circ(118,208,18,'#fff');px(100,186,10,26,'#ff9fc6');px(126,186,10,26,'#ff9fc6');circ(118,190,14,'#ffb7d5');
+px(110,206,3,5,'#111');px(123,206,3,5,'#111');px(116,213,4,3,'#ff8fb8');
+px(104,226,28,18,'#ffd6e8');
+// gatinho
+circ(42,238,10,'#fff');px(34,230,5,7,'#fff');px(46,230,5,7,'#fff');px(40,236,2,3,'#111');px(46,236,2,3,'#111');px(48,242,8,5,'#ff9a3d');
+// bolinhos
+[62,84,106,128].forEach(bx=>{px(bx,252,12,8,'#fff');px(bx+2,248,8,5,'#ff8fb8');circ(bx+6,247,3,'#ff3355')});
+// petalas
+for(let i=0;i<28;i++){const sx=(i*37+Math.sin(t+i)*10+180)%180,sy=(i*53+t*18)%320;px(sx,sy,4,3,'#ffb7d5')}
+// bolhas
+for(let i=0;i<14;i++){const bx=(i*61+t*10)%180,by=300-((i*43+t*16)%300);x.strokeStyle='rgba(255,255,255,.8)';x.beginPath();x.arc(bx,by,4+(i%3)*2,0,7);x.stroke()}
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script>
