@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v52: ipê melhorado (casca, galhos, copa em camadas de luz, cachos e tapete); resto da v51 preservado -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v53: gatinho rosa bonitinho (pelo rosa em camadas, focinho/barriguinha claros, orelhas rosa forte, listrinhas suaves); resto da v52 preservado -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -210,27 +210,37 @@ function drawButterflies(t){
 }
 
 
-function kitten(cx,cy,t){shadow(cx,cy+34,24);const g='#9aa3ad',d='#6f7885',l='#cfd6dd';
- // rabo enrolado com listras (parado: só pisca)
+function kitten(cx,cy,t){shadow(cx,cy+34,24);
+ const g='#ffb7d5',mid='#ff9ec7',d='#e86aa8',deep='#c94f8d',l='#fff0f7',cream='#fff7fb';
+ // rabinho rosa enrolado com listrinhas suaves (parado: só pisca)
  for(let a=0;a<3.6;a+=.16){const rr=17-a*1.6;circ(cx-16+Math.cos(a+2.4)*rr*.7,cy+25+Math.sin(a+2.4)*7,3.4,(Math.floor(a*3)%2)?d:g)}
- ell(cx,cy+22,17,15,g);ell(cx+8,cy+24,9,12,'#8b95a1');ell(cx,cy+25,10,11,'#f4f6f8');
- stitchArc(cx,cy+25,10.8,11.8,'rgba(111,120,133,.65)',.3,Math.PI-.3);
- for(let i=-2;i<=2;i++)tri(cx+i*4-2,cy+15,cx+i*4+2,cy+15,cx+i*4,cy+19,'#eef1f4'); // pelinho do peito
- tuft(cx-16,cy+16,1,g,-1);tuft(cx+16,cy+16,1,g,1);
+ circ(cx-27,cy+29,3.2,l);
+ // corpinho sentado de gatinho, pelo rosa em camadas luz/sombra
+ ell(cx,cy+22,17,15,g);ell(cx-7,cy+20,9,12,'#ffc9df');ell(cx+8,cy+24,9,12,mid);
+ ell(cx,cy+25,10,11,cream);ell(cx-3,cy+23,5,8,l);
+ stitchArc(cx,cy+25,10.8,11.8,'rgba(201,79,141,.55)',.3,Math.PI-.3);
+ for(let i=-2;i<=2;i++)tri(cx+i*4-2,cy+15,cx+i*4+2,cy+15,cx+i*4,cy+19,cream);
+ tuft(cx-16,cy+16,1,g,-1);tuft(cx+16,cy+16,1,mid,1);
+ line(cx-15,cy+19,cx-11,cy+20,d,1.6);line(cx-15,cy+24,cx-11.5,cy+24.6,d,1.6);
+ line(cx+15,cy+19,cx+11,cy+20,d,1.6);line(cx+15,cy+24,cx+11.5,cy+24.6,d,1.6);
+ // orelhinhas rosa com dentro rosa forte
  tri(cx-15,cy-18,cx-4,cy-27,cx-2,cy-12,g);tri(cx+15,cy-18,cx+4,cy-27,cx+2,cy-12,g);
- tri(cx-12,cy-17,cx-6,cy-23,cx-4,cy-14,'#ffb3c6');tri(cx+12,cy-17,cx+6,cy-23,cx+4,cy-14,'#ffb3c6');
- line(cx-13,cy-19,cx-6,cy-25,d,1.4);line(cx+13,cy-19,cx+6,cy-25,d,1.4);
- ell(cx,cy-6,18,15,g);ell(cx+9,cy-4,9,12,'#8b95a1');ell(cx,cy-1,12,9,'#eef1f4');
- tuft(cx-17,cy-10,.9,g,-1);tuft(cx+17,cy-10,.9,g,1);
+ tri(cx-12,cy-17,cx-6,cy-23,cx-4,cy-14,'#ff5c9e');tri(cx+12,cy-17,cx+6,cy-23,cx+4,cy-14,'#ff5c9e');
+ tri(cx-10,cy-17.5,cx-6.5,cy-21,cx-5,cy-15,'#ff8fbc');tri(cx+10,cy-17.5,cx+6.5,cy-21,cx+5,cy-15,'#ff8fbc');
+ line(cx-13,cy-19,cx-6,cy-25,deep,1.4);line(cx+13,cy-19,cx+6,cy-25,deep,1.4);
+ // cabecinha rosa, focinho claro
+ ell(cx,cy-6,18,15,g);ell(cx-7,cy-9,9,11,'#ffc9df');ell(cx+9,cy-4,9,12,mid);ell(cx,cy-1,12,9,cream);
+ tuft(cx-17,cy-10,.9,g,-1);tuft(cx+17,cy-10,.9,mid,1);
  for(let i=-1;i<=1;i++)line(cx+i*6,cy-20,cx+i*5,cy-14.4,d,2);
  line(cx-17,cy-8,cx-12.4,cy-7,d,2);line(cx+17,cy-8,cx+12.4,cy-7,d,2);
+ ell(cx-12,cy+2,3.6,2.2,'rgba(255,92,158,.45)');ell(cx+12,cy+2,3.6,2.2,'rgba(255,92,158,.45)');
  const b=blinkAt(t,1.3);eye(cx-7,cy-8,b,-1);eye(cx+7,cy-8,b,1);
- tri(cx-2,cy-2.4,cx+2,cy-2.4,cx,cy+.8,'#ff7fa5');px(cx-.8,cy-2.2,1.4,1,'#ffd7e6');
- // boquinha de gato (ω)
- for(let a=0;a<=Math.PI;a+=.35){px(cx-3.4+Math.cos(a)*1.9,cy+1.2+Math.sin(a)*1.7,1.1,1.1,'#6f7885');px(cx+3.4-Math.cos(a)*1.9,cy+1.2+Math.sin(a)*1.7,1.1,1.1,'#6f7885')}
- circ(cx-10,cy+1,.8,'#8b95a1');circ(cx-11,cy+3.4,.8,'#8b95a1');circ(cx+10,cy+1,.8,'#8b95a1');circ(cx+11,cy+3.4,.8,'#8b95a1');
- line(cx-10,cy+1,cx-19,cy,'#555',1);line(cx-10,cy+4,cx-18,cy+5,'#555',1);line(cx+10,cy+1,cx+19,cy,'#555',1);line(cx+10,cy+4,cx+18,cy+5,'#555',1);
+ tri(cx-2,cy-2.4,cx+2,cy-2.4,cx,cy+.8,'#ff4f92');px(cx-.8,cy-2.2,1.4,1,'#ffd7e6');
+ for(let a=0;a<=Math.PI;a+=.35){px(cx-3.4+Math.cos(a)*1.9,cy+1.2+Math.sin(a)*1.7,1.1,1.1,deep);px(cx+3.4-Math.cos(a)*1.9,cy+1.2+Math.sin(a)*1.7,1.1,1.1,deep)}
+ circ(cx-10,cy+1,.8,d);circ(cx-11,cy+3.4,.8,d);circ(cx+10,cy+1,.8,d);circ(cx+11,cy+3.4,.8,d);
+ line(cx-10,cy+1,cx-19,cy,'#8a4a6b',1);line(cx-10,cy+4,cx-18,cy+5,'#8a4a6b',1);line(cx+10,cy+1,cx+19,cy,'#8a4a6b',1);line(cx+10,cy+4,cx+18,cy+5,'#8a4a6b',1);
  ell(cx-9,cy+34,7,4,l);ell(cx+9,cy+34,7,4,l);
+ ell(cx-9,cy+35,3,1.8,'#ffb7d5');ell(cx+9,cy+35,3,1.8,'#ffb7d5');
  line(cx-11.4,cy+32,cx-11.4,cy+35.4,d,1);line(cx-6.6,cy+32,cx-6.6,cy+35.4,d,1);
  line(cx+6.6,cy+32,cx+6.6,cy+35.4,d,1);line(cx+11.4,cy+32,cx+11.4,cy+35.4,d,1)}
 
