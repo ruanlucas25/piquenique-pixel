@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v69: rabinho do gatinho balancando de forma bem visivel, de um lado para o outro -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v70: cilios na Hello Kitty como os da Kuromi; gatinho com um unico rabo, um pouco maior e bem visivel mexendo -->
 <style>html,body{margin:0;height:100%;background:#8fd4ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated;filter:saturate(1.14) contrast(1.045) brightness(1.015)}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -254,21 +254,8 @@ function kitten(cx,cy,t){ // gatinho rosa de sempre, sentado como gato de verdad
  // coraçãozinho discreto no peito, atrás das patas dianteiras
  circ(cx-1.7,cy+17.4,1.55,'rgba(255,92,158,.55)');circ(cx+1.7,cy+17.4,1.55,'rgba(255,92,158,.55)');
  tri(cx-3,cy+18,cx+3,cy+18,cx,cy+21.6,'rgba(255,92,158,.55)');
- // rabinho enrolado ao redor da base, balançando bem visível de um lado para o outro;
- // a pontinha varre para os lados e sobe/desce em ritmo de gato contente, sem chicote
+ // um unico rabo (o lateral, desenhado mais abaixo), balancando bem visivel
  const wag=Math.sin(t*2.8),tipLift=(Math.sin(t*2.8+1.15)*.5+.5)*6.8;
- const tipX=cx+20.4+wag*5.2,tipY=cy+35.4-tipLift;
- const tailPt=u=>{
-   let tx=cx-18.4+u*37.2,ty=cy+35.1+Math.sin(u*Math.PI)*6.2-Math.pow(Math.abs(u-.5)*2,2)*1.1;
-   if(u>.55){const k=(u-.55)/.45,e=k*k*(3-2*k);
-     tx+=(tipX-(cx+18.8))*e+Math.sin(k*Math.PI)*wag*2.4;
-     ty+=(tipY-(cy+34.9))*e-Math.sin(k*Math.PI)*tipLift*.22}
-   return[tx,ty]};
- for(let i=0;i<=28;i++){const[tx,ty]=tailPt(i/28);circ(tx,ty,2.9,ink)}
- for(let i=0;i<=28;i++){const[tx,ty]=tailPt(i/28);circ(tx,ty-.38,2.12,(Math.floor(i/3)%2)?deep:g)}
- ell(tipX,tipY,3.25,2.95,ink);ell(tipX,tipY-.42,2.48,2.18,d);
- line(tipX-1.35,tipY-1.6,tipX+1.35,tipY+.9,deep,1.05);
- px(tipX-1.8,tipY-2.15,2.2,1.45,'#fff');
  // patas traseiras dobradas dos lados, com almofadinhas
  [-1,1].forEach(s=>{
    ell(cx+s*16.8,cy+37.8,7,3.8,ink);
@@ -290,16 +277,17 @@ function kitten(cx,cy,t){ // gatinho rosa de sempre, sentado como gato de verdad
    line(cx+s*4.1-1.5,cy+36.2,cx+s*4.1-1.5,cy+39.1,'rgba(138,74,107,.65)',1);
    line(cx+s*4.1+1.5,cy+36.2,cx+s*4.1+1.5,cy+39.1,'rgba(138,74,107,.65)',1)});
  line(cx,cy+17,cx,cy+36.4,'rgba(138,74,107,.55)',1.1);
- // pontinha do rabo saindo ao lado do corpinho e balançando bem visível para os lados
- {const sideTipX=cx+25.2+wag*4.6,sideTipY=cy+25.8-tipLift*.72;
+ // unico rabo do gatinho: sai ao lado do corpinho, um pouco maior para
+ // as pessoas verem, balancando de um lado para o outro sem chicote
+ {const sideTipX=cx+28.6+wag*5,sideTipY=cy+23.2-tipLift*.8;
   const sidePt=u=>{const a=(1-u)*(1-u),b=2*(1-u)*u,c=u*u;
-    return[a*(cx+14.8)+b*(cx+25.6+wag*1.8)+c*sideTipX,
-           a*(cy+36.2)+b*(cy+34.6-tipLift*.18)+c*sideTipY]};
-  for(let i=0;i<=20;i++){const u=i/20,[tx,ty]=sidePt(u);circ(tx,ty,3.35-u*.75,ink)}
-  for(let i=0;i<=20;i++){const u=i/20,[tx,ty]=sidePt(u);circ(tx,ty-.4,2.55-u*.55,(Math.floor(i/3)%2)?deep:g)}
-  ell(sideTipX,sideTipY,3.15,2.9,ink);ell(sideTipX,sideTipY-.42,2.4,2.12,d);
-  line(sideTipX-1.3,sideTipY-1.55,sideTipX+1.3,sideTipY+.85,deep,1.05);
-  px(sideTipX-1.75,sideTipY-2.1,2.1,1.4,'#fff')}
+    return[a*(cx+13.2)+b*(cx+28.4+wag*2)+c*sideTipX,
+           a*(cy+36.8)+b*(cy+34.2-tipLift*.2)+c*sideTipY]};
+  for(let i=0;i<=22;i++){const u=i/22,[tx,ty]=sidePt(u);circ(tx,ty,3.95-u*.85,ink)}
+  for(let i=0;i<=22;i++){const u=i/22,[tx,ty]=sidePt(u);circ(tx,ty-.45,3.05-u*.65,(Math.floor(i/3)%2)?deep:g)}
+  ell(sideTipX,sideTipY,3.75,3.45,ink);ell(sideTipX,sideTipY-.5,2.9,2.55,d);
+  line(sideTipX-1.55,sideTipY-1.85,sideTipX+1.55,sideTipY+1,deep,1.2);
+  px(sideTipX-2.05,sideTipY-2.5,2.5,1.65,'#fff')}
  // orelhinhas de gato com dentro rosa e brilhinho
  tri(cx-14,cy-12,cx-5.5,cy-23.4,cx-1,cy-8,ink);tri(cx+14,cy-12,cx+5.5,cy-23.4,cx+1,cy-8,ink);
  tri(cx-12.4,cy-12,cx-6.1,cy-21,cx-2.6,cy-9.4,g);tri(cx+12.4,cy-12,cx+6.1,cy-21,cx+2.6,cy-9.4,mid);
@@ -434,9 +422,9 @@ function helloKitty(cx,cy,t){
  ell(bx-5.5,by-2.1,2.2,1.7,'#ffb3d9');ell(bx+6,by-.8,2,1.6,'#ffc2d9');
  ring(bx-4.2,by-.7,2.5,2.1,'rgba(194,24,71,.48)',.8);ring(bx+4.6,by+.2,2.5,2.1,'rgba(194,24,71,.42)',.8);
  circ(bx+.2,by,3,ink);circ(bx+.2,by-.25,2.5,pinkD);circ(bx-.45,by-1,1.3,'#ff8fab');px(bx-1.1,by-1.6,1.1,1.1,'#fff');
- // carinha simples do modelo: olhos finos, nariz amarelo e sorrisinho normal
+ // carinha simples do modelo: olhos finos com cilios como os da Kuromi, nariz amarelo e sorrisinho normal
  const b=blinkAt(t,2.1);
- plushEye(cx-9.2,cy+8.6,b,-1,false);plushEye(cx+9.2,cy+8.6,b,1,false);
+ plushEye(cx-9.2,cy+8.6,b,-1,true);plushEye(cx+9.2,cy+8.6,b,1,true);
  ell(cx,cy+15.8,4.2,3,ink);ell(cx,cy+15.4,3.5,2.4,'#ffc61a');px(cx-1.6,cy+14.3,2,1.3,'#fff3a6');
  // boquinha pequena com sorrisinho normal, logo abaixo do nariz amarelo
  {let prev=null;for(let i=0;i<=12;i++){const u=i/12,a=Math.PI*(.14+.72*u);
