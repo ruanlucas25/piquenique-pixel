@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v58: gatinho rosa sentado como gato de verdade -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v59: rabinhos da Kuromi e do gatinho mexendo -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -251,15 +251,18 @@ function kitten(cx,cy,t){ // gatinho rosa sentado como gato: peito ereto, patas 
  ell(cx,cy+21,6.7,14.5,cream);ell(cx-2.2,cy+17,3.4,10.5,'#fff');
  tri(cx-5.6,cy+8.5,cx,cy+15.5,cx+5.6,cy+8.5,cream);
  tri(cx-4.2,cy+13.5,cx,cy+19,cx+4.2,cy+13.5,'#fff');
- // rabinho enrolado ao redor da base e das patinhas, com listras e pontinha clara
- for(let i=0;i<=24;i++){const u=i/24;
-   const tx=cx-19+u*38,ty=cy+35.2+Math.sin(u*Math.PI)*6.4-Math.pow(Math.abs(u-.5)*2,2)*1.2;
-   circ(tx,ty,2.95,ink)}
- for(let i=0;i<=24;i++){const u=i/24;
-   const tx=cx-19+u*38,ty=cy+34.8+Math.sin(u*Math.PI)*6.4-Math.pow(Math.abs(u-.5)*2,2)*1.2;
-   circ(tx,ty,2.15,(Math.floor(i/3)%2)?deep:g)}
- ell(cx+19.6,cy+35.8,3.1,2.8,ink);ell(cx+19.6,cy+35.4,2.35,2.05,d);line(cx+18.2,cy+34.2,cx+20.8,cy+36.6,deep,1.1);
- px(cx+17.8,cy+33.4,2.2,1.5,'#fff');
+ // rabinho enrolado ao redor da base e das patinhas; só a pontinha balança, como gato sentado
+ const tailSway=Math.sin(t*2.35),tailLift=3.6+2.9*Math.sin(t*2.35-.75);
+ const tailPoint=(u,dy=0)=>{
+   let tx=cx-19+u*42,ty=cy+35.2+dy+Math.sin(u*Math.PI)*6.4-Math.pow(Math.abs(u-.5)*2,2)*1.2;
+   if(u>.66){const k=(u-.66)/.34,e=k*k;tx+=tailSway*4.2*e;ty-=tailLift*e}
+   return[tx,ty]};
+ for(let i=0;i<=28;i++){const[tx,ty]=tailPoint(i/28);circ(tx,ty,2.95,ink)}
+ for(let i=0;i<=28;i++){const[tx,ty]=tailPoint(i/28,-.4);circ(tx,ty,2.15,(Math.floor(i/3)%2)?deep:g)}
+ const[tipX,tipY]=tailPoint(1);
+ ell(tipX+.6,tipY+.6,3.1,2.8,ink);ell(tipX+.6,tipY+.2,2.35,2.05,d);
+ line(tipX-.8,tipY-1,tipX+1.8,tipY+1.4,deep,1.1);
+ px(tipX-1.2,tipY-1.8,2.2,1.5,'#fff');
  // patas traseiras dobradas dos lados, visíveis fora do rabinho
  [-1,1].forEach(s=>{
    ell(cx+s*17.6,cy+37.8,7.4,3.9,ink);
@@ -305,11 +308,14 @@ function kuromi(cx,cy,t){
  const base=cy,bob=Math.sin(t*1.7)*.8;cy+=bob;
  shadow(cx,base+62,33);
  const ink='#241f2b',hood='#2d2736',hoodHi='#463c55',hoodSh='#1c1823',pink='#ff6fa5',pinkD='#e83e7e';
- // rabinho de diabinho atrás, balançando
- const wag=Math.sin(t*2.6)*2.4;
- for(let i=0;i<=10;i++){const u=i/10;circ(cx-17-u*20,base+50-Math.sin(u*2.1)*10+wag*u,2.5-u*.4,ink)}
- tri(cx-37,base+37+wag,cx-49,base+29+wag,cx-42,base+46+wag,ink);
- tri(cx-38.4,base+37+wag,cx-45.4,base+32+wag,cx-41.6,base+43+wag,'#554763');
+ // rabinho de diabinho atrás, balançando de um lado para outro sem deformar
+ const wag=Math.sin(t*2.85)*5.6,swayX=Math.cos(t*2.85)*2.1;
+ for(let i=0;i<=14;i++){const u=i/14,e=u*u;
+   circ(cx-17-u*20+swayX*e,base+50-Math.sin(u*2.1)*10+wag*e,2.6-u*.45,ink)}
+ const tipX=cx-37+swayX,tipY=base+41.4+wag;
+ tri(tipX,tipY-4.4,tipX-12,tipY-12.4,tipX-5,tipY+4.6,ink);
+ tri(tipX-1.4,tipY-4.4,tipX-8.4,tipY-9.4,tipX-4.6,tipY+1.6,'#554763');
+ px(tipX-8.6,tipY-9.2,1.6,1.6,'rgba(255,255,255,.55)');
  // corpinho branco sentadinho, compacto como no modelo
  ell(cx,cy+42,18,16.5,ink);ell(cx,cy+41.4,16.8,15.6,'#fff');
  ell(cx+8.4,cy+44,8,12.6,'#f4e9f0');ell(cx-7.4,cy+37.4,6.4,10.4,'#fff');
