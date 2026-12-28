@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v68: ipe brasileiro rosa com vermelho misturados, petalas caindo e tapete nas mesmas cores -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v69: rabinho do gatinho balancando de forma bem visivel, de um lado para o outro -->
 <style>html,body{margin:0;height:100%;background:#8fd4ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated;filter:saturate(1.14) contrast(1.045) brightness(1.015)}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -254,11 +254,15 @@ function kitten(cx,cy,t){ // gatinho rosa de sempre, sentado como gato de verdad
  // coraçãozinho discreto no peito, atrás das patas dianteiras
  circ(cx-1.7,cy+17.4,1.55,'rgba(255,92,158,.55)');circ(cx+1.7,cy+17.4,1.55,'rgba(255,92,158,.55)');
  tri(cx-3,cy+18,cx+3,cy+18,cx,cy+21.6,'rgba(255,92,158,.55)');
- // rabinho enrolado ao redor da base; só a pontinha do lado direito levanta e balança
- const wag=Math.sin(t*2.35),tipLift=(wag*.5+.5)*3.4,tipX=cx+19.7+wag*1.15,tipY=cy+35.2-tipLift;
+ // rabinho enrolado ao redor da base, balançando bem visível de um lado para o outro;
+ // a pontinha varre para os lados e sobe/desce em ritmo de gato contente, sem chicote
+ const wag=Math.sin(t*2.8),tipLift=(Math.sin(t*2.8+1.15)*.5+.5)*6.8;
+ const tipX=cx+20.4+wag*5.2,tipY=cy+35.4-tipLift;
  const tailPt=u=>{
    let tx=cx-18.4+u*37.2,ty=cy+35.1+Math.sin(u*Math.PI)*6.2-Math.pow(Math.abs(u-.5)*2,2)*1.1;
-   if(u>.72){const k=(u-.72)/.28,e=k*k;tx+=(tipX-(cx+18.8))*e;ty+=(tipY-(cy+34.9))*e}
+   if(u>.55){const k=(u-.55)/.45,e=k*k*(3-2*k);
+     tx+=(tipX-(cx+18.8))*e+Math.sin(k*Math.PI)*wag*2.4;
+     ty+=(tipY-(cy+34.9))*e-Math.sin(k*Math.PI)*tipLift*.22}
    return[tx,ty]};
  for(let i=0;i<=28;i++){const[tx,ty]=tailPt(i/28);circ(tx,ty,2.9,ink)}
  for(let i=0;i<=28;i++){const[tx,ty]=tailPt(i/28);circ(tx,ty-.38,2.12,(Math.floor(i/3)%2)?deep:g)}
@@ -286,6 +290,16 @@ function kitten(cx,cy,t){ // gatinho rosa de sempre, sentado como gato de verdad
    line(cx+s*4.1-1.5,cy+36.2,cx+s*4.1-1.5,cy+39.1,'rgba(138,74,107,.65)',1);
    line(cx+s*4.1+1.5,cy+36.2,cx+s*4.1+1.5,cy+39.1,'rgba(138,74,107,.65)',1)});
  line(cx,cy+17,cx,cy+36.4,'rgba(138,74,107,.55)',1.1);
+ // pontinha do rabo saindo ao lado do corpinho e balançando bem visível para os lados
+ {const sideTipX=cx+25.2+wag*4.6,sideTipY=cy+25.8-tipLift*.72;
+  const sidePt=u=>{const a=(1-u)*(1-u),b=2*(1-u)*u,c=u*u;
+    return[a*(cx+14.8)+b*(cx+25.6+wag*1.8)+c*sideTipX,
+           a*(cy+36.2)+b*(cy+34.6-tipLift*.18)+c*sideTipY]};
+  for(let i=0;i<=20;i++){const u=i/20,[tx,ty]=sidePt(u);circ(tx,ty,3.35-u*.75,ink)}
+  for(let i=0;i<=20;i++){const u=i/20,[tx,ty]=sidePt(u);circ(tx,ty-.4,2.55-u*.55,(Math.floor(i/3)%2)?deep:g)}
+  ell(sideTipX,sideTipY,3.15,2.9,ink);ell(sideTipX,sideTipY-.42,2.4,2.12,d);
+  line(sideTipX-1.3,sideTipY-1.55,sideTipX+1.3,sideTipY+.85,deep,1.05);
+  px(sideTipX-1.75,sideTipY-2.1,2.1,1.4,'#fff')}
  // orelhinhas de gato com dentro rosa e brilhinho
  tri(cx-14,cy-12,cx-5.5,cy-23.4,cx-1,cy-8,ink);tri(cx+14,cy-12,cx+5.5,cy-23.4,cx+1,cy-8,ink);
  tri(cx-12.4,cy-12,cx-6.1,cy-21,cx-2.6,cy-9.4,g);tri(cx+12.4,cy-12,cx+6.1,cy-21,cx+2.6,cy-9.4,mid);
