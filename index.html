@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v67: tres coelhinhos pixel correndo e pulando ao redor da toalha do piquenique -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v68: ipe brasileiro rosa com vermelho misturados, petalas caindo e tapete nas mesmas cores -->
 <style>html,body{margin:0;height:100%;background:#8fd4ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated;filter:saturate(1.14) contrast(1.045) brightness(1.015)}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -16,8 +16,8 @@ function poly(pts,c){const ys=pts.map(p=>p[1]);for(let yy=Math.min(...ys);yy<=Ma
 const grass=[],flowers=[],petals=[],canopy=[],roses=[];
 for(let i=0;i<700;i++)grass.push([R(0,270),R(252,478),R(2,5),['#57b84a','#6fca58','#43963c','#83d96b'][i%4]]);
 for(let i=0;i<90;i++)flowers.push([R(2,268),R(262,474),['#fff','#ffd7ec','#fff3a6','#ffb3d9'][i%4]]);
-for(let i=0;i<46;i++)petals.push({x:R(178,262),y:R(64,470),s:R(.55,1.25),p:R(0,6.28),c:['#ffd83d','#ffcf1f','#ffe873','#f7b731'][i%4]});
-for(let i=0;i<260;i++){const a=R(0,6.28),r=Math.sqrt(rnd());canopy.push([222+Math.cos(a)*r*37,104+Math.sin(a)*r*42,R(3.2,6.6),['#ffc400','#ffd21f','#ffe45c','#f5a623','#fff0a0'][i%5]])}
+for(let i=0;i<46;i++)petals.push({x:R(178,262),y:R(64,470),s:R(.55,1.25),p:R(0,6.28),c:['#ffd6e8','#ff8fab','#ff5c8a','#e63946','#ff2e63','#ffb3c6','#d90429','#e83e8c'][i%8],c2:['#ff5c8a','#e63946','#ffd6e8','#ffb3c6','#ffd6e8','#d90429','#ffb3c6','#ffd6e8'][i%8]});
+for(let i=0;i<260;i++){const a=R(0,6.28),r=Math.sqrt(rnd());canopy.push([222+Math.cos(a)*r*37,104+Math.sin(a)*r*42,R(3.2,6.6),['#ffb3c6','#ff5c8a','#e63946','#ffd6e8','#e83e8c','#ff8fab','#d90429','#ff2e63'][i%8]])}
 for(let i=0;i<70;i++)roses.push([i%2?R(2,52):R(218,268),R(392,468),['#e83e6b','#ff5c8a','#c21847','#ff8fab'][i%4]]);
 const stars=[];for(let i=0;i<36;i++)stars.push([R(8,262),R(238,452),R(0,6.28)]);
 function cloud(cx,cy,s){
@@ -478,13 +478,16 @@ function ipe(t){
  // copa proporcional dentro da tela (centros x 183..261, y 60..148), sem cobrir
  // personagens nem cabana. Luz do sol vindo do alto à esquerda.
  const ax=222,cy=104,rx=39,ry=46;
+ // rosa com vermelho, tudo junto: claro, vivo, magenta e vermelho bem misturados
+ const pal=['#ffd6e8','#ff8fab','#e63946','#ff5c8a','#e83e8c','#ffb3c6','#d90429','#ff2e63'];
+ const pick=n=>pal[((n*37)%8+8)%8];
  // flor de ipê definida: 5 pétalas com sombra na base, miolo claro e pontinho central
  const flower=(fx,fy,r,c,hi)=>{
   for(let k=0;k<5;k++){const a=k/5*Math.PI*2-Math.PI/2;
-   circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62+r*.14,r*.6,'rgba(185,122,0,.55)');
+   circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62+r*.14,r*.6,'rgba(139,10,50,.55)');
    circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62,r*.58,c)}
   circ(fx-r*.22,fy-r*.3,r*.34,hi||'rgba(255,255,255,.5)');
-  circ(fx,fy,r*.4,'#fff6bf');circ(fx,fy,r*.2,'#f7b731');px(fx-.6,fy-.6,1.2,1.2,'#b97a00')};
+  circ(fx,fy,r*.4,'#fff0f6');circ(fx,fy,r*.2,'#ff2e63');px(fx-.6,fy-.6,1.2,1.2,'#8f0f3a')};
  // galho afunilado com casca: sombra embaixo, luz em cima e galhinhos na ponta
  const branch=(x1,y1,x2,y2,w0)=>{
   const seg=6,bow=(x2-x1)*.16; // leve arco para fora: galho natural, sem virar leque reto
@@ -532,23 +535,23 @@ function ipe(t){
  line(ax+17,340,ax+6.5,324,'#54331a',1.6);
  for(let i=0;i<16;i++){const gx=204+(i*13)%37;px(gx,343+(i*5)%4,2,1.4,i%3?'#8a5a33':'#c98a4b')}
  // copa em camadas de luz: sombra embaixo/direita, massa florida, brilho no alto/esquerda
- canopy.forEach(([x0,y0,r])=>circ(x0+2.5,y0+4.5,r,'#d98e00'));
- canopy.forEach(([x0,y0,r])=>circ(x0+1,y0+2,r*.92,'#f0a500'));
+ canopy.forEach(([x0,y0,r])=>circ(x0+2.5,y0+4.5,r,'#a4133c'));
+ canopy.forEach(([x0,y0,r])=>circ(x0+1,y0+2,r*.92,'#c9184a'));
  canopy.forEach(([x0,y0,r,c],i)=>{circ(x0,y0,r*.84,c);
    if(i%2===0)flower(x0-r*.3,y0-r*.24,r*.54,c);
-   if(i%3===0)flower(x0+r*.36,y0+r*.3,r*.45,'#ffe873')});
+   if(i%3===0)flower(x0+r*.36,y0+r*.3,r*.45,pick(i+4))});
  // flores do contorno e do miolo, maiores nas pontas dos galhos
  for(let i=0;i<64;i++){const a=i*2.399,rr=.74+(i%5)*.05;
-   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.4,i%2?'#ffe873':'#ffd83d')}
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.4,pick(i))}
  for(let i=0;i<80;i++){const a=i*2.399+.7,rr=Math.sqrt((i+.5)/80)*.82;
-   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.15,i%2?'#ffd83d':'#ffe873')}
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.15,pick(i+3))}
  [[40,178],[34,162],[31,154],[22,146],[17,140]].forEach(([d,y])=>{
-   flower(ax-d,y-2,3.6,'#ffd83d');flower(ax+d,y-2,3.6,'#ffe873')});
+   flower(ax-d,y-2,3.6,pick(d));flower(ax+d,y-2,3.6,pick(d+3))});
  // brilho do sol no alto esquerdo da copa + sombra macia embaixo à direita
  for(let i=0;i<26;i++){const a=Math.PI*(.95+i*.045),rr=.86+(i%3)*.05;
-   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,2.7,'#fff3a6','rgba(255,255,255,.85)')}
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,2.7,i%3?'#ffd6e8':'#ffb3c6','rgba(255,255,255,.85)')}
  for(let i=0;i<18;i++){const a=Math.PI*(.12+i*.04),rr=.88+(i%3)*.04;
-   circ(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,2.9,'rgba(217,142,0,.5)')}
+   circ(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,2.9,'rgba(164,19,60,.5)')}
  // algumas folhinhas verdes discretas entre as flores (ipê floresce quase sem folha)
  for(let i=0;i<7;i++){const a=i*2.399+1.3,rr=.6+((i*7)%4)*.08;
    const lx=ax+Math.cos(a)*rx*rr,ly=cy+Math.sin(a)*ry*rr;
@@ -556,25 +559,25 @@ function ipe(t){
    ell(lx+1.6,ly+1.2,1.7,1,'rgba(87,160,74,.65)')}
  // saia da copa: cachos de flores descendo pelos galhos, ligando copa e tronco
  [[38,166],[35,178],[30,164],[27,176],[22,158],[18,170],[13,160]].forEach(([d,y],i)=>{
-   flower(ax-d,y,3.5-i*.12,i%2?'#ffe873':'#ffd83d');flower(ax+d,y,3.5-i*.12,i%2?'#ffd83d':'#ffe873');
-   flower(ax-d+4,y+7,2.8,'#ffd83d');flower(ax+d-4,y+7,2.8,'#ffe873')});
- flower(ax,150,3.4,'#ffd83d');flower(ax-7,156,3,'#ffe873');flower(ax+7,156,3,'#ffd83d');
+   flower(ax-d,y,3.5-i*.12,pick(i*2));flower(ax+d,y,3.5-i*.12,pick(i*2+1));
+   flower(ax-d+4,y+7,2.8,pick(i+5));flower(ax+d-4,y+7,2.8,pick(i+2))});
+ flower(ax,150,3.4,'#ff2e63');flower(ax-7,156,3,'#ffb3c6');flower(ax+7,156,3,'#e63946');
  // topo da copa arredondado com flores de brilho
- flower(ax-12,64,3.2,'#fff3a6');flower(ax,60,3.4,'#ffe873');flower(ax+12,64,3.2,'#ffd83d');
+ flower(ax-12,64,3.2,'#ffd6e8');flower(ax,60,3.4,'#ff8fab');flower(ax+12,64,3.2,'#e63946');
  // cachos pendentes em pares simétricos: fio com 2-3 flores balançando devagar
  [-32,-24,-16,-8,8,16,24,32].forEach((dx,i)=>{const hx=ax+dx,hy=141+Math.abs(dx)*.14,
    sway=Math.sin(t*1.25+i*1.7)*1.6,len=9+(i%3)*3;
-   line(hx,hy,hx+sway*.6,hy+len*.55,'#c98a00',1);
-   line(hx+sway*.6,hy+len*.55,hx+sway,hy+len,'#c98a00',1);
-   flower(hx+sway*.55,hy+len*.55+2,2.5,'#ffe873');
-   flower(hx+sway,hy+len+3,3,'#ffd83d')});
+   line(hx,hy,hx+sway*.6,hy+len*.55,'#8a4a5a',1);
+   line(hx+sway*.6,hy+len*.55,hx+sway,hy+len,'#8a4a5a',1);
+   flower(hx+sway*.55,hy+len*.55+2,2.5,pick(i+2));
+   flower(hx+sway,hy+len+3,3,pick(i+5))});
  // tapete de pétalas sob a copa: camadas, algumas flores inteiras, faixa x 176..264
  for(let i=0;i<170;i++){const x0=176+(i*37)%89,y0=330+(i*23)%44;
-   ell(x0,y0+1,2.7,1.7,'rgba(217,142,0,.55)');
-   ell(x0,y0,2.5,1.6,i%4===0?'#ffe873':i%3?'#ffd83d':'#f7c948');
-   if(i%5===0)px(x0-1,y0-1,1.6,1.2,'#fff6bf')}
+   ell(x0,y0+1,2.7,1.7,'rgba(164,19,60,.55)');
+   ell(x0,y0,2.5,1.6,pick(i));
+   if(i%5===0)px(x0-1,y0-1,1.6,1.2,'#fff0f6')}
  for(let i=0;i<12;i++){const x0=182+(i*29)%78,y0=334+(i*17)%36;
-   flower(x0,y0,2.3,i%2?'#ffd83d':'#ffe873')}}
+   flower(x0,y0,2.3,pick(i+1))}}
 
 // ===== Coelhinhos correndo ao redor do piquenique =====
 // Caminho oval ao redor da toalha. Atrás, eles passam por trás dos
@@ -740,8 +743,8 @@ function draw(t){
    else{for(let k=0;k<6;k++){const a=k/6*Math.PI*2;circ(fx+Math.cos(a)*2.4,fy+Math.sin(a)*2.4,1.8,i%2?'#fff':'#ffd7ec')}circ(fx,fy,1.7,'#ffc61a')}}
  // caminho de pétalas nas bordas da toalha e embaixo, sem cobrir comida/personagens
  for(let i=0;i<44;i++){const side=i%2?1:-1,u=i/44,py2=330+u*132,px2=135+side*(94+u*30)+Math.sin(i*2.7)*4;
-   ell(px2,py2,2.7,1.7,i%3?'#ffd7ec':'#ffe873');px(px2-1,py2-1,1.5,1.1,'#fff')}
- for(let i=0;i<26;i++){const px2=52+i*6.6,py2=469+((i*7)%7);ell(px2,py2,2.6,1.6,i%3?'#ffb3d9':'#ffe873')}
+   ell(px2,py2,2.7,1.7,i%4===0?'#e63946':i%3?'#ffd7ec':'#ff5c8a');px(px2-1,py2-1,1.5,1.1,'#fff')}
+ for(let i=0;i<26;i++){const px2=52+i*6.6,py2=469+((i*7)%7);ell(px2,py2,2.6,1.6,i%4===0?'#d90429':i%3?'#ffb3d9':'#ff8fab')}
  // toalha xadrez em perspectiva
  poly([[46,320],[224,320],[254,460],[16,460]],'rgba(35,90,40,.30)');poly([[48,318],[222,318],[252,458],[18,458]],'#fff8fa');
  for(let r=0;r<7;r++){const y0=318+r*20,y1=y0+20,x0=48-r*4.3,x1=222+r*4.3;for(let cI=0;cI<8;cI++){if((r+cI)%2===0){const a=x0+(x1-x0)*cI/8,b=x0+(x1-x0)*(cI+1)/8,a2=(48-(r+1)*4.3)+((222+(r+1)*4.3)-(48-(r+1)*4.3))*cI/8,b2=(48-(r+1)*4.3)+((222+(r+1)*4.3)-(48-(r+1)*4.3))*(cI+1)/8;poly([[a,y0],[b,y0],[b2,y1],[a2,y1]],(r+cI)%4===0?'#ff7fae':'#ff8fab')}}}
@@ -754,7 +757,7 @@ function draw(t){
  for(let i=0;i<90;i++){const tx=30+(i*37)%212,ty=326+(i*29)%126;
    if(ty>318+(tx-48)*0)px(tx,ty,2,1.3,'rgba(255,255,255,.28)')}
  // luz filtrada do ipê sobre grama e toalha
- for(let i=0;i<16;i++){const lx=120+(i*31)%140+Math.sin(t*.7+i)*3,ly=300+(i*19)%130;x.globalAlpha=.20;ell(lx,ly,12,5,'#fff3a6');x.globalAlpha=1}
+ for(let i=0;i<16;i++){const lx=120+(i*31)%140+Math.sin(t*.7+i)*3,ly=300+(i*19)%130;x.globalAlpha=.16;ell(lx,ly,12,5,i%3?'#ffc2d9':'#ff8fab');x.globalAlpha=1}
  // coelhinhos atrás/lados passam por trás dos personagens e das comidas
  drawRabbits(t,false);
  // personagens: gatinho, Kuromi, Hello Kitty
@@ -775,10 +778,10 @@ function draw(t){
  // pétalas caindo do ipê
  petals.forEach(p=>{const yy=40+((p.y+t*16*p.s)%430),xx=p.x+Math.sin(t*1.4+p.p)*9-((yy-40)*.08);
   const rot=Math.sin(t*2.6+p.p),tilt=Math.cos(t*2.6+p.p); // pétala girando: abre, fecha e mostra os dois lados
-  ell(xx,yy+1,1.5+Math.abs(rot)*2.1,2.4-Math.abs(rot)*.8,'rgba(185,122,0,.45)');
-  ell(xx,yy,1.5+Math.abs(rot)*2.1,2.5-Math.abs(rot)*.85,tilt>0?p.c:'#ffe873');
-  if(Math.abs(rot)>.45)line(xx,yy-2.1+Math.abs(rot)*.7,xx,yy+2.1-Math.abs(rot)*.7,'rgba(185,122,0,.6)',.9);
-  px(xx-1,yy-1.4,2,1,'#fff6bf')});
+  ell(xx,yy+1,1.5+Math.abs(rot)*2.1,2.4-Math.abs(rot)*.8,'rgba(164,19,60,.45)');
+  ell(xx,yy,1.5+Math.abs(rot)*2.1,2.5-Math.abs(rot)*.85,tilt>0?p.c:p.c2);
+  if(Math.abs(rot)>.45)line(xx,yy-2.1+Math.abs(rot)*.7,xx,yy+2.1-Math.abs(rot)*.7,'rgba(139,10,50,.6)',.9);
+  px(xx-1,yy-1.4,2,1,'#fff0f6')});
  // grade final de luz: sol quente vindo do alto à esquerda (dither pixel)
  for(let i=0;i<620;i++){const gx=(i*31)%270,gy=(i*47)%480,d=(gx+gy)/750;
    if(i%3===0)px(gx,gy,2.1,1.5,`rgba(255,214,120,${(.16*(1-d)).toFixed(3)})`);
