@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v74: passada final de capricho (ceu suave, luz do sol, brilhinhos, coracoes, detalhes nos personagens/comidas/cenario) -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v75: bolos nos pratinhos bem visiveis, sem mudar sabores nem posicoes -->
 <style>html,body{margin:0;height:100%;background:#8fd4ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated;filter:saturate(1.16) contrast(1.05) brightness(1.02)}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -168,8 +168,17 @@ function cherryTop(mx,my,s=1){line(mx,my-3*s,mx+3.2*s,my-9*s,'#5d3a1a',1.2*s);el
  circ(mx,my,4.1*s,'#c21847');circ(mx-.8*s,my-.8*s,3.4*s,'#e83e6b');px(mx-2.2*s,my-2.4*s,1.8*s,1.8*s,'#fff');px(mx+1.2*s,my+1.2*s,1.3*s,1.3*s,'rgba(255,255,255,.65)')}
 
 function cake(cx,cy,kind){
- // prato e sombra de contato
- shadow(cx,cy+5,28);ell(cx,cy+3,27,5.2,'#dbeafe');ell(cx,cy+2,25,4.6,'#fff');ring(cx,cy+2.4,25.4,4.8,'#bcd7f5',1.1);ell(cx,cy+1.6,19,3.2,'#eef6ff');
+ // pratinho bem visível: sombra, pé, borda larga com rendinha rosa e brilho
+ shadow(cx,cy+10,32);
+ ell(cx,cy+8.6,13,2.6,'#bcd7f5');ell(cx,cy+7.8,11,2.1,'#eef6ff'); // pé do pratinho
+ ell(cx,cy+4.6,31.5,7.2,'#9fc7ee'); // sombra/borda externa
+ ell(cx,cy+3.4,31,6.8,'#dbeafe');
+ ell(cx,cy+2.4,29.5,6.1,'#ffffff');
+ ell(cx,cy+1.8,24.5,4.7,'#eef6ff'); // fundo interno onde o bolo apoia
+ ring(cx,cy+2.7,30.2,6.5,'#7fb3e8',1.2);
+ ring(cx,cy+2.2,27.2,5.5,'#ffb3d9',1);
+ for(let i=0;i<18;i++){const a=i/18*Math.PI*2;circ(cx+Math.cos(a)*28.7,cy+2.5+Math.sin(a)*5.9,1.15,i%2?'#ff8fab':'#fff')}
+ px(cx-25,cy-.6,13,1.7,'rgba(255,255,255,.95)');px(cx+15,cy+5.8,9,1.4,'rgba(255,255,255,.75)');
  const conf={
   morango:{body:'#ff8fab',dark:'#e85d8a',layer:'#ffd7ec',cream:'#fff0f6',top:'#ff5c8a',drip:'#5d2d16'},
   chocolate:{body:'#7a3f1d',dark:'#54270f',layer:'#a05a2c',cream:'#c98a4b',top:'#3f1d0d',drip:'#2e1408'},
@@ -203,7 +212,10 @@ function cake(cx,cy,kind){
   cherryTop(cx-13,cy-29,.95);cherryTop(cx-4.5,cy-32,1);cherryTop(cx+4.5,cy-32,1);cherryTop(cx+13,cy-29,.95);cherryTop(cx,cy-27,.9);
  }
  // brilho final
- px(cx-15,cy-20,4,1.6,'rgba(255,255,255,.55)');px(cx+13,cy-12,3,1.4,'rgba(255,255,255,.35)')}
+ px(cx-15,cy-20,4,1.6,'rgba(255,255,255,.55)');px(cx+13,cy-12,3,1.4,'rgba(255,255,255,.35)');
+ // frente do pratinho por cima da base: deixa claro que o bolo está sobre o prato
+ for(let i=0;i<=16;i++){const a=Math.PI*(.06+i*.055);px(cx+Math.cos(a)*29.6,cy+2.5+Math.sin(a)*6.3,2,1.5,i%2?'#ff8fab':'#ffffff')}
+ px(cx-18,cy+7.6,12,1.5,'rgba(255,255,255,.9)');px(cx+8,cy+8.2,8,1.3,'rgba(127,179,232,.55)')}
 
 function butterfly(bx,by,t,cfg){
  const s=cfg.s,phase=t*cfg.flap+cfg.p,beat=Math.sin(phase);
