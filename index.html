@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v70: cilios na Hello Kitty como os da Kuromi; gatinho com um unico rabo, um pouco maior e bem visivel mexendo -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v71: cabana mais bonita e viva, reta e simetrica, com telhado texturizado, tabuas, janelas quentes, floreiras, bandeirinhas e caminho de pedras -->
 <style>html,body{margin:0;height:100%;background:#8fd4ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated;filter:saturate(1.14) contrast(1.045) brightness(1.015)}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -440,40 +440,168 @@ function helloKitty(cx,cy,t){
 
 
 function cabin(t){
- // Guias medidas: eixo x=52; topo (52,168); base y=250; meia-largura=42.
- // Logo, os beirais são (10,250) e (94,250): inclinações espelhadas de 42x82.
- const cx=52,top=168,base=250,half=42,left=cx-half,right=cx+half;
- ell(cx,base+2,48,5,'rgba(35,90,40,.25)');
- tri(left,base,cx,top,right,base,'#ffedd2');
- tri(left,base,cx,top,cx,base,'#ffd3e6');
- for(let i=1;i<6;i++){const y=top+i*13.2,w=half*(y-top)/(base-top)-2;line(cx-w,y,cx+w,y,'rgba(194,24,71,.16)',1.4)}
- line(left,base,cx,top,'#c21847',3);line(right,base,cx,top,'#c21847',3);
- line(cx,top,cx,base,'#e8b4c8',2);
- for(let i=0;i<8;i++){const u=i/8,y=base-u*(base-top)-3,dx=half*(1-u)-1.5;circ(cx-dx,y,2.6,'#ff8fab');circ(cx+dx,y,2.6,'#ff8fab')}
- // Porta exatamente no centro: base 39..65 (largura 26), ápice (52,205).
- tri(cx-13,base,cx,205,cx+13,base,'#8a5527');
- tri(cx-9,base,cx,214,cx+9,base,'#5d3a1a');
- line(cx,214,cx,base,'#3d2610',1.6);circ(cx+5.4,234,1.8,'#ffd83d');
- // Janelinha e floreira centradas em x=52.
- circ(cx,192,5.6,'#bfe8ff');ring(cx,192,5.6,5.6,'#c21847',1.8);
- line(cx,187,cx,197,'#c21847',1.2);line(cx-5,192,cx+5,192,'#c21847',1.2);
- tri(cx-4.8,188,cx-1.6,188,cx-4.4,196,'#ff8fab');tri(cx+4.8,188,cx+1.6,188,cx+4.4,196,'#ff8fab');
- px(cx-8,198.4,16,3.2,'#8a5527');circ(cx-4.6,198,2.4,'#e83e6b');circ(cx,197.4,2.4,'#ffd83d');circ(cx+4.6,198,2.4,'#ff5c8a');
- line(left-2,base,right+2,base,'#8a5527',2.4);
- // Bandeirinhas em duas curvas espelhadas: presas no topo (52,168) e nos postes verticais x=8/x=96.
- const px1=8,px2=96,py=186,sway=Math.sin(t*1.6)*.35;
- line(px1,py,px1,base,'#8a5527',2.2);line(px2,py,px2,base,'#8a5527',2.2);
- circ(px1,py,2.5,'#c21847');circ(px2,py,2.5,'#c21847');circ(cx,top,2.6,'#c21847');
- const curve=(side,u)=>{const x0=side<0?px1:px2,y0=py,x1=cx,y1=top,
-   mx=(x0+x1)/2,my=(y0+y1)/2+7+sway,v=1-u;
-   return [v*v*x0+2*v*u*mx+u*u*x1,v*v*y0+2*v*u*my+u*u*y1]};
- const cols=['#ff5c8a','#ffd83d','#4fc3f7'];
- [-1,1].forEach(side=>{let prev=curve(side,0);
-  for(let i=1;i<=24;i++){const pt=curve(side,i/24);line(prev[0],prev[1],pt[0],pt[1],'#8a7f8d',1);prev=pt}
-  [.18,.5,.82].forEach((u,i)=>{const a=curve(side,u-.075),b=curve(side,u+.075),m=curve(side,u);
-   tri(a[0],a[1],b[0],b[1],m[0],m[1]+10,cols[i])})})
-}
+ // Cabana refeita com medidas espelhadas no eixo x=52: telhado 4..100,
+ // paredes 14..90, base comum y=250 e porta/janela redonda exatamente no centro.
+ const cx=52,base=250,wallL=14,wallR=90,wallT=200;
+ const flick=.88+.12*Math.sin(t*5.2)+.05*Math.sin(t*11.7);
+ const bloom=(fx,fy,c,r=2.3)=>{
+  for(let k=0;k<5;k++){const a=k/5*Math.PI*2-Math.PI/2;
+   circ(fx+Math.cos(a)*r*.72,fy+Math.sin(a)*r*.72,r*.58,c)}
+  circ(fx,fy,r*.42,'#fff3a6');px(fx-.6,fy-.7,1.2,1.2,'#fff')};
+ const flowerBox=(bx,by,w)=>{
+  px(bx-w/2,by,w,4.6,'#7a4e2b');px(bx-w/2,by,w,1.4,'#a5682f');
+  px(bx-w/2+1,by+3.4,w-2,1.1,'#54331a');
+  for(let dx=-w/2+2;dx<w/2-1;dx+=4.2){
+   ell(bx+dx,by-.7,2.5,1.7,(Math.round(dx)%2)?'#3f9142':'#57b84a');
+   line(bx+dx-1.6,by-.7,bx+dx+1.6,by-.7,'rgba(20,80,30,.55)',.8)}
+  const cols=['#ff5c8a','#ffd83d','#ff8fab','#e83e6b','#fff'];
+  for(let i=0;i<5;i++){const dx=(i-2)*(w/5.2);bloom(bx+dx,by-3.2-(i%2)*1.1,cols[i],2.15)}};
+ const sideWindow=(wx)=>{
+  // moldura reta, vidro quente em faixas, cortininhas e caixilhos
+  x.globalAlpha=.20*flick;ell(wx,226,15,17,'#ffd166');x.globalAlpha=1;
+  px(wx-10,212,20,27,'#8a3b4f');px(wx-8.4,213.6,16.8,23.8,'#fff3d6');
+  px(wx-7,215,14,20.6,'#ffca5f');px(wx-7,215,14,6,'#ffe29a');
+  px(wx-7,226,14,9.6,'#f59e4c');px(wx-5.8,216.2,3.2,17,'rgba(255,255,255,.48)');
+  tri(wx-7,215,wx-1.2,215,wx-7,231,'#ff8fab');tri(wx+7,215,wx+1.2,215,wx+7,231,'#ff8fab');
+  tri(wx-7,215,wx-3.2,215,wx-7,226,'#ffb3d9');tri(wx+7,215,wx+3.2,215,wx+7,226,'#ffb3d9');
+  for(let i=0;i<4;i++){px(wx-6.4,218+i*4.2,3.8,1.1,'rgba(194,24,71,.38)');
+   px(wx+2.6,218+i*4.2,3.8,1.1,'rgba(194,24,71,.38)')}
+  line(wx,215,wx,235.6,'#8a3b4f',1.7);line(wx-7,225.3,wx+7,225.3,'#8a3b4f',1.7);
+  px(wx-11,238.2,22,3,'#6d4525');px(wx-11,238.2,22,1.1,'#c98a4b');
+  flowerBox(wx,241,20)};
+ const lantern=(lx,phase)=>{
+  const sway=Math.sin(t*2.1+phase)*.8;
+  line(lx,204,lx+sway,209,'#54331a',1.2);
+  x.globalAlpha=.24*flick;circ(lx+sway,215,8.5,'#ffd166');x.globalAlpha=1;
+  px(lx+sway-3.6,209,7.2,2,'#54331a');px(lx+sway-3,211,6,8,'#7a4e2b');
+  px(lx+sway-2,212,4,6,'#ffe29a');circ(lx+sway,215,1.8,'#fff6bf');
+  line(lx+sway-3,211,lx+sway-3,219,'#3d2610',1);line(lx+sway+3,211,lx+sway+3,219,'#3d2610',1);
+  px(lx+sway-3.8,219,7.6,1.8,'#54331a')};
 
+ // sombra larga e caminho de pedras centrado, terminando antes dos personagens
+ ell(cx+3,254,52,6.4,'rgba(35,90,40,.28)');ell(cx+1,252.5,43,4.8,'rgba(35,90,40,.24)');
+ [[257,15],[266,19],[276,24],[288,30]].forEach(([sy,w],row)=>{
+  ell(cx,sy+1.6,w,4.8,'rgba(35,90,40,.22)');
+  const stones=row%2?[-.58,0,.58]:[-.34,.34];
+  stones.forEach((u,i)=>{
+   const sx=cx+u*w,sw=w*(row%2?.34:.42);
+   ell(sx,sy,sw,4.2,i%2?'#cfd6dd':'#e7edf2');
+   ell(sx-sw*.18,sy-1.2,sw*.58,2.2,'#fff');
+   ring(sx,sy,sw,4.2,'rgba(95,110,125,.45)',.8);
+   px(sx-sw*.45,sy-2,3,1.2,'rgba(255,255,255,.9)')});
+  bloom(cx-w-5,sy+1,row%2?'#ffd7ec':'#ff8fab',1.8);
+  bloom(cx+w+5,sy+1,row%2?'#ff8fab':'#ffd7ec',1.8)});
+
+ // fundação de pedras alinhada e degrau central
+ px(10,243,84,8,'#9aa7b4');px(10,243,84,2,'#d7e0e8');
+ for(let sx=14;sx<90;sx+=9.5){ell(sx,247.5,4.4,3.1,(sx%19<9)?'#c3ced8':'#aebac6');
+  px(sx-2.6,245.4,3.4,1.2,'rgba(255,255,255,.75)')}
+ px(34,248,36,4,'#8a5527');px(34,248,36,1.3,'#c98a4b');
+ px(38,251.5,28,3,'#a5682f');px(38,251.5,28,1,'#e0aa6e');
+
+ // paredes de tábuas verticais, luz à esquerda e sombra suave à direita
+ px(wallL,wallT,wallR-wallL,45,'#ffe0bd');
+ px(wallL,wallT,31,45,'rgba(255,255,255,.24)');
+ px(69,wallT,21,45,'rgba(146,84,45,.13)');
+ for(let bx=wallL;bx<=wallR;bx+=6.33){
+  line(bx,wallT+2,bx,244,'rgba(146,84,45,.42)',1.15);
+  line(bx+1,wallT+2,bx+1,244,'rgba(255,255,255,.38)',.8)}
+ // nós e veios da madeira em pares espelhados
+ [[21,224],[30,239],[83,224],[74,239]].forEach(([kx,ky])=>{
+  circ(kx,ky,1.8,'#c98a4b');ring(kx,ky,1.8,1.8,'rgba(122,78,43,.65)',.8);circ(kx,ky,.7,'#8a5527')});
+ [[24,207,18],[80,207,18],[34,232,10],[70,232,10]].forEach(([gx,gy,len])=>
+  line(gx,gy,gx,gy+len,'rgba(160,96,48,.28)',.9));
+ // viga superior e postes dos cantos, retos e simétricos
+ px(11,197,82,6,'#8a3b4f');px(11,197,82,1.7,'#c94f72');px(11,201.4,82,1.6,'#5d2436');
+ [11,87].forEach(px0=>{px(px0,197,6,50,'#7a4e2b');px(px0,197,2,50,'#a5682f');
+  px(px0+4,197,2,50,'#54331a');px(px0-1,195,8,4,'#8a3b4f');px(px0-1,195,8,1.2,'#ff8fab')});
+
+ // telhado grande com telhas em fileiras; o frontão cobre o miolo e deixa as águas laterais
+ tri(4,205,cx,155,100,205,'#a4133c');
+ const shingleCols=['#e63946','#ff5c8a','#c9184a','#ff7f6e'];
+ for(let row=0;row<7;row++){
+  const y=164+row*6,half=48*(y-155)/50;
+  for(let sx=cx-half+3; sx<cx+half-2; sx+=7){
+   const c=shingleCols[(row+Math.round((sx-cx)/7)+20)%4];
+   ell(sx,y,4.1,3.2,c);ell(sx-1,y-1.1,2.5,1.5,'rgba(255,255,255,.28)');
+   ring(sx,y+.4,4,3,'rgba(105,8,38,.38)',.75)}}
+ // frontão de tábuas rosa-creme, também espelhado
+ tri(15,203,cx,164,89,203,'#ffd7e6');
+ tri(19,203,cx,169,85,203,'#ffe9f2');
+ for(let dx=-30;dx<=30;dx+=6){
+  const topY=203-34*(1-Math.abs(dx)/33);
+  line(cx+dx,topY+2,cx+dx,201,'rgba(194,24,71,.24)',1.05)}
+ px(15,200,74,4,'#fff0f6');px(15,200,74,1.2,'#ffb3d9');
+ // bordas do telhado com contorno, brilho e rendinha de bolinhas no beiral
+ line(4,205,cx,155,'#7f0d32',3.4);line(100,205,cx,155,'#7f0d32',3.4);
+ line(8,202,cx,158,'rgba(255,255,255,.55)',1.4);line(96,202,cx,158,'rgba(255,179,217,.45)',1.4);
+ for(let sx=8;sx<=96;sx+=5.5){circ(sx,205.5,2.65,(Math.round(sx)%11<5)?'#ff8fab':'#fff0f6');
+  px(sx-1,204,1.6,1.2,'#fff')}
+ // cumeeira e enfeite central
+ line(cx,154,cx,163,'#7a4e2b',2.4);
+ circ(cx-2.6,151,3.2,'#ff5c8a');circ(cx+2.6,151,3.2,'#ff5c8a');
+ tri(cx-5.2,152.5,cx+5.2,152.5,cx,160,'#e83e6b');
+ px(cx-3.4,149.2,2.2,1.6,'#ffd7ec');circ(cx,154,1.5,'#ffd83d');
+
+ // janela redonda central com luz quente, cortininhas e floreira
+ x.globalAlpha=.22*flick;circ(cx,185,15,'#ffd166');x.globalAlpha=1;
+ circ(cx,185,10.4,'#8a3b4f');circ(cx,185,8.9,'#fff3d6');circ(cx,185,7.7,'#ffca5f');
+ ell(cx,181.8,6.8,3.8,'#ffe29a');ell(cx,189,6.4,3.4,'#f59e4c');
+ tri(cx-7.4,179,cx-1.4,179,cx-7.2,190,'#ff8fab');
+ tri(cx+7.4,179,cx+1.4,179,cx+7.2,190,'#ff8fab');
+ tri(cx-7.2,179,cx-3.4,179,cx-7,187,'#ffb3d9');
+ tri(cx+7.2,179,cx+3.4,179,cx+7,187,'#ffb3d9');
+ line(cx,177.4,cx,192.6,'#8a3b4f',1.6);line(cx-7.6,185,cx+7.6,185,'#8a3b4f',1.6);
+ ring(cx,185,10.4,10.4,'#c94f72',1.2);px(cx-6.5,178,3.4,1.6,'rgba(255,255,255,.75)');
+ flowerBox(cx,196.5,25);
+
+ // janelas laterais espelhadas e lanterninhas sob o beiral
+ sideWindow(27);sideWindow(77);
+ lantern(19,0);lantern(85,Math.PI);
+
+ // porta central arqueada, de tábuas, com janelinha de coração acesa
+ ell(cx,219,15,11,'#5d2436');px(37,219,30,31,'#5d2436');
+ ell(cx,219,13,9.6,'#fff0f6');px(39,219,26,31,'#fff0f6');
+ ell(cx,220,11,8.2,'#9c4a2f');px(41,220,22,30,'#9c4a2f');
+ px(41,220,7,30,'rgba(255,255,255,.18)');px(57,220,6,30,'rgba(70,30,18,.22)');
+ for(let bx=45;bx<=59;bx+=4.7){line(bx,222,bx,249,'rgba(70,30,18,.48)',1.1);
+  line(bx+1,222,bx+1,249,'rgba(255,205,170,.28)',.7)}
+ // coração luminoso no centro da porta
+ x.globalAlpha=.25*flick;circ(cx,229,9,'#ffd166');x.globalAlpha=1;
+ circ(cx-2.7,227.4,3.4,'#ffd166');circ(cx+2.7,227.4,3.4,'#ffd166');
+ tri(cx-5.7,228.8,cx+5.7,228.8,cx,236,'#ffb84d');
+ px(cx-4,225.4,2.2,1.5,'#fff6bf');ring(cx,229,7.2,6.4,'rgba(93,36,54,.55)',1);
+ // ferragens, maçaneta e soleira
+ px(41.5,237,5,2.2,'#54331a');px(41.5,245,5,2.2,'#54331a');
+ circ(59.5,240,2.2,'#ffd83d');circ(58.8,239.3,.8,'#fff6bf');
+ px(39,248,26,2.4,'#6d4525');px(39,248,26,1,'#c98a4b');
+
+ // arbustos floridos simétricos abraçando a base, sem tapar a porta
+ [-1,1].forEach(side=>{
+  const bx=cx+side*39;
+  ell(bx,246,13,7,'#2f7d32');ell(bx-side*3,242,10,6,'#3f9142');ell(bx+side*4,243,8,5,'#57b84a');
+  for(let i=0;i<7;i++){const fx=bx-9+i*3,fy=242+((i*5)%7);
+   bloom(fx,fy,['#ff8fab','#fff','#ffd83d','#ff5c8a'][i%4],1.75)}
+  ell(bx-side*11,249,4.6,2.8,'#66bb4a');ell(bx+side*11,249,4.6,2.8,'#43963c')});
+
+ // postes verticais e bandeirinhas em curvas espelhadas, presas no topo da cabana
+ const postL=5,postR=99,postY=184,sway=Math.sin(t*1.6)*.35;
+ [postL,postR].forEach(px0=>{
+  line(px0,postY,px0,252,'#7a4e2b',2.5);line(px0-.8,postY,px0-.8,252,'#c98a4b',.9);
+  circ(px0,postY-1,3,'#e83e6b');px(px0-1.2,postY-2.6,1.7,1.4,'#ffd7ec');
+  ell(px0,253,5,2.4,'rgba(35,90,40,.28)')});
+ const curve=(side,u)=>{const x0=side<0?postL:postR,y0=postY,x1=cx,y1=160,
+  mx=(x0+x1)/2,my=(y0+y1)/2+8+sway,v=1-u;
+  return [v*v*x0+2*v*u*mx+u*u*x1,v*v*y0+2*v*u*my+u*u*y1]};
+ const cols=['#ff5c8a','#ffd83d','#4fc3f7','#7ee787'];
+ [-1,1].forEach(side=>{let prev=curve(side,0);
+  for(let i=1;i<=28;i++){const pt=curve(side,i/28);line(prev[0],prev[1],pt[0],pt[1],'#8a7f8d',1);prev=pt}
+  [.16,.38,.62,.84].forEach((u,i)=>{const a=curve(side,u-.065),b=curve(side,u+.065),m=curve(side,u);
+   const c=side<0?cols[i]:cols[3-i];
+   tri(a[0],a[1],b[0],b[1],m[0],m[1]+10.5,c);
+   tri(a[0],a[1],m[0],m[1]+10.5,m[0],m[1]+1,'rgba(255,255,255,.28)');
+   px(m[0]-1,m[1]+3.2,2,1.5,'rgba(255,255,255,.65)')})});
+}
 
 function ipe(t){
  // Ipê brasileiro melhorado, sem exagero: eixo único x=222 (tronco/copa/raízes),
