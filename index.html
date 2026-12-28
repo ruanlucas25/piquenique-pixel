@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v55: pescoço da Hello Kitty corrigido, cabeça encostada/sobreposta ao macacão sem vão; resto da v54 preservado -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v56: cabeça/capuz da Kuromi menores e abaixados junto à golinha; resto da v55 preservado -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -282,39 +282,39 @@ function kuromi(cx,cy,t){
  ell(cx-20,cy+33,5.2,10.8,'#fff');ell(cx+20,cy+33,5.2,10.8,'#fff');
  circ(cx-22,cy+45,5.2,ink);circ(cx+22,cy+45,5.2,ink);
  circ(cx-22,cy+44.4,4.1,'#fff');circ(cx+22,cy+44.4,4.1,'#fff');
- // capuz de bobo: duas pontas grandes com bolinhas pretas nas pontas
- tri(cx-13,cy-36,cx-44,cy-56,cx-30,cy-14,ink);tri(cx+13,cy-36,cx+44,cy-56,cx+30,cy-14,ink);
- tri(cx-14,cy-36,cx-41,cy-53.5,cx-28,cy-17,hood);tri(cx+14,cy-36,cx+41,cy-53.5,cx+28,cy-17,hoodSh);
- tri(cx-17,cy-37,cx-38,cy-51,cx-27,cy-22,hoodHi);
- line(cx-14,cy-36,cx-41,cy-53.5,ink,1.5);line(cx+14,cy-36,cx+41,cy-53.5,ink,1.5);
- circ(cx-44,cy-56,5.2,ink);circ(cx+44,cy-56,5.2,ink);
- circ(cx-45.2,cy-57.4,2,'#5a4d6d');circ(cx+42.8,cy-57.4,2,'#5a4d6d');
- px(cx-46.4,cy-59,2,2,'rgba(255,255,255,.75)');px(cx+41.6,cy-59,2,2,'rgba(255,255,255,.65)');
- // cabeça/capuz redondo com contorno seletivo e volume de pelúcia
- ell(cx,cy-13,33,29,ink);ell(cx,cy-14,31.6,27.6,hood);
- ell(cx-13,cy-27,15,13,hoodHi);ell(cx+17,cy-10,14,22,hoodSh);
- stitchArc(cx,cy-14,29.5,25.5,'rgba(255,143,171,.42)',Math.PI*1.08,Math.PI*1.72);
+ // capuz de bobo menor e abaixado: pontas mais curtas, com bolinhas pretas
+ tri(cx-10.7,cy-21,cx-36.1,cy-37.4,cx-24.6,cy-3,ink);tri(cx+10.7,cy-21,cx+36.1,cy-37.4,cx+24.6,cy-3,ink);
+ tri(cx-11.5,cy-21,cx-33.6,cy-35.4,cx-23,cy-5.4,hood);tri(cx+11.5,cy-21,cx+33.6,cy-35.4,cx+23,cy-5.4,hoodSh);
+ tri(cx-13.9,cy-21.8,cx-31.2,cy-33.3,cx-22.1,cy-9.5,hoodHi);
+ line(cx-11.5,cy-21,cx-33.6,cy-35.4,ink,1.3);line(cx+11.5,cy-21,cx+33.6,cy-35.4,ink,1.3);
+ circ(cx-36.1,cy-37.4,4.3,ink);circ(cx+36.1,cy-37.4,4.3,ink);
+ circ(cx-37.1,cy-38.5,1.6,'#5a4d6d');circ(cx+35.1,cy-38.5,1.6,'#5a4d6d');
+ px(cx-38,cy-39.9,1.6,1.6,'rgba(255,255,255,.75)');px(cx+34.1,cy-39.9,1.6,1.6,'rgba(255,255,255,.65)');
+ // cabeça/capuz redondo reduzido, descido até encostar na golinha
+ ell(cx,cy-2.1,27.1,23.8,ink);ell(cx,cy-3,25.9,22.6,hood);
+ ell(cx-10.7,cy-13.6,12.3,10.7,hoodHi);ell(cx+13.9,cy+.3,11.5,18,hoodSh);
+ stitchArc(cx,cy-3,24.2,20.9,'rgba(255,143,171,.42)',Math.PI*1.08,Math.PI*1.72);
  // rosto branco em coração na parte de cima: dois lóbulos + bochechas redondas
- ell(cx,cy-5,26.5,21.5,ink);
- ell(cx-11,cy-15,14.5,12,'#fff');ell(cx+11,cy-15,14.5,12,'#fff');
- ell(cx,cy-4,25,20,'#fff');ell(cx+13,cy-2,11,16,'#f7edf3');
- tri(cx-7,cy-25,cx+7,cy-25,cx,cy-15,hood); // biquinho central do coração
- tri(cx-4.5,cy-24,cx+4.5,cy-24,cx,cy-17,hoodHi);
- tuft(cx-25,cy-8,.8,'#fff',-1);tuft(cx+25,cy-8,.8,'#f7edf3',1);
+ ell(cx,cy+4.4,21.7,17.6,ink);
+ ell(cx-9,cy-3.8,11.9,9.8,'#fff');ell(cx+9,cy-3.8,11.9,9.8,'#fff');
+ ell(cx,cy+5.2,20.5,16.4,'#fff');ell(cx+10.7,cy+6.9,9,13.1,'#f7edf3');
+ tri(cx-5.7,cy-12,cx+5.7,cy-12,cx,cy-3.8,hood); // biquinho central do coração
+ tri(cx-3.7,cy-11.2,cx+3.7,cy-11.2,cx,cy-5.4,hoodHi);
+ tuft(cx-20.5,cy+2,.66,'#fff',-1);tuft(cx+20.5,cy+2,.66,'#f7edf3',1);
  // caveirinha rosa no centro da testa
- circ(cx,cy-34,8.6,ink);px(cx-5.6,cy-29.5,11.2,5.4,ink);
- circ(cx,cy-34.6,7.6,pink);px(cx-4.8,cy-30,9.6,4.6,pink);
- ell(cx-2.6,cy-38,3.6,2.2,'#ffb3d9');px(cx-5.4,cy-38.4,2.6,2,'#fff');
- circ(cx-3.1,cy-34.8,2.35,ink);circ(cx+3.1,cy-34.8,2.35,ink);
- tri(cx-1,cy-31.4,cx+1,cy-31.4,cx,cy-28.8,ink);
- line(cx-3.2,cy-27.2,cx-3.2,cy-25.2,pinkD,1.1);line(cx,cy-27.2,cx,cy-25.2,pinkD,1.1);line(cx+3.2,cy-27.2,cx+3.2,cy-25.2,pinkD,1.1);
+ circ(cx,cy-19.4,7.1,ink);px(cx-4.6,cy-15.7,9.2,4.4,ink);
+ circ(cx,cy-19.9,6.2,pink);px(cx-3.9,cy-16.1,7.9,3.8,pink);
+ ell(cx-2.1,cy-22.6,3,1.8,'#ffb3d9');px(cx-4.4,cy-23,2.1,1.6,'#fff');
+ circ(cx-2.5,cy-20.1,1.9,ink);circ(cx+2.5,cy-20.1,1.9,ink);
+ tri(cx-.8,cy-17.2,cx+.8,cy-17.2,cx,cy-15.1,ink);
+ line(cx-2.6,cy-13.8,cx-2.6,cy-12.2,pinkD,.9);line(cx,cy-13.8,cx,cy-12.2,pinkD,.9);line(cx+2.6,cy-13.8,cx+2.6,cy-12.2,pinkD,.9);
  // olhos ovais inclinados com cílios, piscada e olhar sutil
- const gx=Math.sin(t*.55)*.8,gy=Math.cos(t*.8)*.4,b=blinkAt(t,.4);
- ovalEye(cx-11,cy-9,b,-1,-1,gx,gy);ovalEye(cx+11,cy-9,b,1,1,gx,gy);
+ const gx=Math.sin(t*.55)*.7,gy=Math.cos(t*.8)*.35,b=blinkAt(t,.4);
+ ovalEye(cx-9,cy+1.1,b,-1,-1,gx,gy);ovalEye(cx+9,cy+1.1,b,1,1,gx,gy);
  // narizinho rosa oval e boquinha pequena travessa, sem bochecha/blush
- ell(cx,cy-1.5,3.5,2.5,ink);ell(cx,cy-1.8,2.8,1.9,pink);px(cx-1.2,cy-2.8,1.5,1.1,'#fff');
- ring(cx,cy+4.6,2.05,2.35,ink,1.15);px(cx-.7,cy+3.4,1.3,1,'#fff');
- tri(cx+2.2,cy+5.6,cx+4.4,cy+5.6,cx+3.3,cy+8.2,'#fff');line(cx+2.2,cy+5.6,cx+3.3,cy+8.2,'#d9c8d4',.8);
+ ell(cx,cy+5.6,2.9,2.1,ink);ell(cx,cy+5.3,2.3,1.6,pink);px(cx-1,cy+4.5,1.2,.9,'#fff');
+ ring(cx,cy+9.6,1.7,1.9,ink,1);px(cx-.6,cy+8.6,1.1,.9,'#fff');
+ tri(cx+1.8,cy+10.4,cx+3.6,cy+10.4,cx+2.7,cy+12.5,'#fff');line(cx+1.8,cy+10.4,cx+2.7,cy+12.5,'#d9c8d4',.7);
  // golinha preta pontuda com bolinhas rosa nas pontas
  poly([[cx-24,cy+13],[cx-13,cy+17],[cx-8,cy+25],[cx,cy+18],[cx+8,cy+25],[cx+13,cy+17],[cx+24,cy+13],[cx+17,cy+21],[cx,cy+22.5],[cx-17,cy+21]],ink);
  poly([[cx-20,cy+14.5],[cx-12,cy+17.5],[cx-7.5,cy+22.5],[cx,cy+17.5],[cx+7.5,cy+22.5],[cx+12,cy+17.5],[cx+20,cy+14.5],[cx+14,cy+19.5],[cx,cy+20.5],[cx-14,cy+19.5]],hood);
