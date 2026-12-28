@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v51: borboletas detalhadas; bolos/sol/nuvens/jardim/ipê/cabana da v50 preservados -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v52: ipê melhorado (casca, galhos, copa em camadas de luz, cachos e tapete); resto da v51 preservado -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -327,46 +327,107 @@ function cabin(t){
 
 
 function ipe(t){
- // Guias medidas: eixo único x=222 para tronco, copa e raízes.
- // Centros das flores em x 183..261/y 62..146; com o raio delas, a copa fica dentro da tela.
+ // Ipê brasileiro melhorado, sem exagero: eixo único x=222 (tronco/copa/raízes),
+ // copa proporcional dentro da tela (centros x 183..261, y 60..148), sem cobrir
+ // personagens nem cabana. Luz do sol vindo do alto à esquerda.
  const ax=222,cy=104,rx=39,ry=46;
- const flower=(fx,fy,r,c)=>{for(let k=0;k<5;k++){const a=k/5*Math.PI*2;circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62,r*.58,c)}circ(fx,fy,r*.4,'#fff6bf');px(fx-.6,fy-.6,1.2,1.2,'#b97a00')};
- // Galhos em pares espelhados: ponta esquerda ax-d e correspondente ax+d, na mesma altura.
- const branch=(x1,y1,x2,y2)=>{for(let i=0;i<3;i++){const u0=i/3,u1=(i+1)/3;
-   line(x1+(x2-x1)*u0,y1+(y2-y1)*u0,x1+(x2-x1)*u1,y1+(y2-y1)*u1,'#6d4525',5-i*1.2);
-   line(x1+(x2-x1)*u0,y1+(y2-y1)*u0,x1+(x2-x1)*u1,y1+(y2-y1)*u1,'#8a5a33',2-i*.45)}};
- [[ax,220,40,176],[ax,210,30,152],[ax,200,16,138]].forEach(([x1,y1,d,y2])=>{
-   branch(x1,y1,ax-d,y2);branch(x1,y1,ax+d,y2)});
- branch(ax,198,ax,128);
- // Galhinhos secundários também em pares espelhados, para a copa não ficar solta dos galhos.
- [[ax-20,200,34,160],[ax-15,180,27,140]].forEach(([x1,y1,d,y2])=>{branch(x1,y1,ax-d,y2);branch(2*ax-x1,y1,ax+d,y2)});
- // Tronco reto e vertical: topo 217..227 e base 214..230, ambos centrados em 222.
+ // flor de ipê definida: 5 pétalas com sombra na base, miolo claro e pontinho central
+ const flower=(fx,fy,r,c,hi)=>{
+  for(let k=0;k<5;k++){const a=k/5*Math.PI*2-Math.PI/2;
+   circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62+r*.14,r*.6,'rgba(185,122,0,.55)');
+   circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62,r*.58,c)}
+  circ(fx-r*.22,fy-r*.3,r*.34,hi||'rgba(255,255,255,.5)');
+  circ(fx,fy,r*.4,'#fff6bf');circ(fx,fy,r*.2,'#f7b731');px(fx-.6,fy-.6,1.2,1.2,'#b97a00')};
+ // galho afunilado com casca: sombra embaixo, luz em cima e galhinhos na ponta
+ const branch=(x1,y1,x2,y2,w0)=>{
+  const seg=6,bow=(x2-x1)*.16; // leve arco para fora: galho natural, sem virar leque reto
+  const pt=u=>[x1+(x2-x1)*u+Math.sin(u*Math.PI)*bow,y1+(y2-y1)*u-Math.sin(u*Math.PI)*3];
+  for(let i=0;i<seg;i++){const u0=i/seg,u1=(i+1)/seg,w=w0*(1-u0*.62),a=pt(u0),b=pt(u1);
+   line(a[0],a[1]+1,b[0],b[1]+1,'#4a2c14',w);
+   line(a[0],a[1],b[0],b[1],'#6d4525',w);
+   line(a[0],a[1]-w*.28,b[0],b[1]-w*.28,'#9a6a3d',Math.max(1,w*.4))}};
+ // sombra suave da copa no chão, deslocada para longe do sol
+ ell(ax-6,344,42,8,'rgba(35,90,40,.22)');ell(ax-4,343,30,6,'rgba(35,90,40,.20)');
+ // galhos principais em pares espelhados (ax-d / ax+d, mesma altura) + tronco central subindo
+ [[ax,222,40,178,6],[ax,212,31,154,5.4],[ax,202,17,140,4.6]].forEach(([x1,y1,d,y2,w])=>{
+   branch(x1,y1,ax-d,y2,w);branch(x1,y1,ax+d,y2,w)});
+ branch(ax,200,ax,126,6.4);
+ // galhos secundários espelhados ligando a copa aos principais
+ [[ax-20,202,34,162,3.4],[ax-15,182,27,142,3],[ax-8,168,18,128,2.6]].forEach(([x1,y1,d,y2,w])=>{
+   branch(x1,y1,ax-d,y2,w);branch(2*ax-x1,y1,ax+d,y2,w)});
+ // galhinhos finos nas pontas, também espelhados
+ [[40,178],[31,154],[17,140],[34,162]].forEach(([d,y])=>{
+   branch(ax-d,y,ax-d-5,y-9,1.8);branch(ax+d,y,ax+d+5,y-9,1.8);
+   branch(ax-d,y,ax-d+3,y-10,1.6);branch(ax+d,y,ax+d-3,y-10,1.6)});
+ // tronco reto e vertical: topo 217..227, base 214..230, centrados em 222.
+ // casca com sulcos verticais, luz à esquerda e sombra à direita.
  poly([[214,340],[217,196],[227,196],[230,340]],'#6d4525');
- poly([[220,340],[221,200],[224,200],[224,340]],'#8a5a33');
- [218.6,222,225.4].forEach((tx,j)=>{for(let i=0;i<9;i++)line(tx,214+i*14+(j%2)*4,tx,222+i*14+(j%2)*4,'#54331a',1.15)});
- circ(ax,292,3.4,'#54331a');ring(ax,292,3.4,3.4,'#8a5a33',1.2);
- // Raízes firmes e espelhadas, base comum y=342.
- ell(ax,341,19,5,'#5d3a1a');
- tri(ax-18,342,ax-6,324,ax,342,'#6d4525');
- tri(ax,342,ax+6,324,ax+18,342,'#6d4525');
- tri(ax-7,342,ax,328,ax+7,342,'#7a4e2b');
- // Copa em camadas: sombra, massa florida e flores de cinco pétalas.
- canopy.forEach(([x0,y0,r])=>circ(x0+2,y0+4,r,'#e39a00'));
- canopy.forEach(([x0,y0,r,c],i)=>{circ(x0,y0,r*.82,c);if(i%2===0)flower(x0-r*.3,y0-r*.24,r*.52,c);if(i%3===0)flower(x0+r*.36,y0+r*.3,r*.44,'#ffe873')});
- for(let i=0;i<64;i++){const a=i*2.399,rr=.72+(i%5)*.055;
-   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.3,i%2?'#ffe873':'#ffd83d')}
- for(let i=0;i<76;i++){const a=i*2.399+.7,rr=Math.sqrt((i+.5)/76)*.82;
-   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.1,i%2?'#ffd83d':'#ffe873')}
- [[40,176],[34,162],[30,152],[22,144],[16,138]].forEach(([d,y])=>{
-   flower(ax-d,y,3.4,'#ffd83d');flower(ax+d,y,3.4,'#ffe873')});
- // Cachos pendentes em pares simétricos sob a copa.
- [-32,-24,-16,-8,8,16,24,32].forEach((dx,i)=>{const hx=ax+dx,hy=142+Math.abs(dx)*.12,
-   sway=Math.sin(t*1.3+i)*1.4;line(hx,hy,hx+sway,hy+8,'#c98a00',1);flower(hx+sway,hy+10,2.9,'#ffd83d')});
- // Tapete de pétalas sob a copa, limitado à faixa x 176..264.
- for(let i=0;i<150;i++){const x0=176+(i*37)%89,y0=330+(i*23)%42;
+ poly([[225.5,340],[224.5,198],[227,196],[230,340]],'#54331a');      // lado da sombra
+ poly([[214,340],[217,196],[219.5,197],[218,340]],'#8a5a33');        // lado da luz
+ poly([[220.5,340],[221,200],[222.6,200],[222.6,340]],'#7d5230');    // faixa central
+ const furrows=[[216.8,206,3],[218.6,222,4],[220.4,238,3],[222.2,212,5],[224,230,4],[225.8,246,3],[227.4,218,4]];
+ furrows.forEach(([tx,y0,n],j)=>{for(let i=0;i<n;i++){
+   const yy=y0+i*26+((j*7)%9);
+   line(tx,yy,tx+((j+i)%3-1)*.7,yy+15,'#452a12',1.25);
+   line(tx+1.1,yy+2,tx+1.1+((j+i)%3-1)*.7,yy+13,'rgba(196,138,80,.65)',.9)}});
+ // nós da casca com anéis
+ [[ax-2.4,262,2.9],[ax+2.6,306,2.4]].forEach(([kx,ky,kr])=>{
+   circ(kx,ky,kr,'#54331a');ring(kx,ky,kr,kr,'#8a5a33',1.1);circ(kx,ky,kr*.45,'#3d2610');
+   px(kx-kr*.55,ky-kr*.6,1.4,1.2,'rgba(220,170,110,.8)')});
+ // musguinho discreto na base do tronco (lado da sombra)
+ for(let i=0;i<12;i++){const mx=223+(i*5)%7,my=322+(i*7)%16;
+   ell(mx,my,2.2,1.5,i%2?'rgba(87,160,74,.75)':'rgba(63,145,66,.7)')}
+ // raízes firmes e espelhadas, com luz no topo, base comum y=342 sobre montinho de terra
+ ell(ax,342,21,5.4,'#5d3a1a');ell(ax,340.5,17,4,'#7a4e2b');
+ tri(ax-19,342,ax-6,322,ax,342,'#6d4525');tri(ax,342,ax+6,322,ax+19,342,'#5d3a1a');
+ tri(ax-8,342,ax,326,ax+8,342,'#7a4e2b');
+ line(ax-17,340,ax-6.5,324,'#9a6a3d',1.6);line(ax-6,340,ax-.5,328,'#9a6a3d',1.4);
+ line(ax+17,340,ax+6.5,324,'#54331a',1.6);
+ for(let i=0;i<16;i++){const gx=204+(i*13)%37;px(gx,343+(i*5)%4,2,1.4,i%3?'#8a5a33':'#c98a4b')}
+ // copa em camadas de luz: sombra embaixo/direita, massa florida, brilho no alto/esquerda
+ canopy.forEach(([x0,y0,r])=>circ(x0+2.5,y0+4.5,r,'#d98e00'));
+ canopy.forEach(([x0,y0,r])=>circ(x0+1,y0+2,r*.92,'#f0a500'));
+ canopy.forEach(([x0,y0,r,c],i)=>{circ(x0,y0,r*.84,c);
+   if(i%2===0)flower(x0-r*.3,y0-r*.24,r*.54,c);
+   if(i%3===0)flower(x0+r*.36,y0+r*.3,r*.45,'#ffe873')});
+ // flores do contorno e do miolo, maiores nas pontas dos galhos
+ for(let i=0;i<64;i++){const a=i*2.399,rr=.74+(i%5)*.05;
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.4,i%2?'#ffe873':'#ffd83d')}
+ for(let i=0;i<80;i++){const a=i*2.399+.7,rr=Math.sqrt((i+.5)/80)*.82;
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.15,i%2?'#ffd83d':'#ffe873')}
+ [[40,178],[34,162],[31,154],[22,146],[17,140]].forEach(([d,y])=>{
+   flower(ax-d,y-2,3.6,'#ffd83d');flower(ax+d,y-2,3.6,'#ffe873')});
+ // brilho do sol no alto esquerdo da copa + sombra macia embaixo à direita
+ for(let i=0;i<26;i++){const a=Math.PI*(.95+i*.045),rr=.86+(i%3)*.05;
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,2.7,'#fff3a6','rgba(255,255,255,.85)')}
+ for(let i=0;i<18;i++){const a=Math.PI*(.12+i*.04),rr=.88+(i%3)*.04;
+   circ(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,2.9,'rgba(217,142,0,.5)')}
+ // algumas folhinhas verdes discretas entre as flores (ipê floresce quase sem folha)
+ for(let i=0;i<7;i++){const a=i*2.399+1.3,rr=.6+((i*7)%4)*.08;
+   const lx=ax+Math.cos(a)*rx*rr,ly=cy+Math.sin(a)*ry*rr;
+   ell(lx,ly,2.3,1.3,i%2?'rgba(87,160,74,.8)':'rgba(111,202,88,.75)');
+   ell(lx+1.6,ly+1.2,1.7,1,'rgba(87,160,74,.65)')}
+ // saia da copa: cachos de flores descendo pelos galhos, ligando copa e tronco
+ [[38,166],[35,178],[30,164],[27,176],[22,158],[18,170],[13,160]].forEach(([d,y],i)=>{
+   flower(ax-d,y,3.5-i*.12,i%2?'#ffe873':'#ffd83d');flower(ax+d,y,3.5-i*.12,i%2?'#ffd83d':'#ffe873');
+   flower(ax-d+4,y+7,2.8,'#ffd83d');flower(ax+d-4,y+7,2.8,'#ffe873')});
+ flower(ax,150,3.4,'#ffd83d');flower(ax-7,156,3,'#ffe873');flower(ax+7,156,3,'#ffd83d');
+ // topo da copa arredondado com flores de brilho
+ flower(ax-12,64,3.2,'#fff3a6');flower(ax,60,3.4,'#ffe873');flower(ax+12,64,3.2,'#ffd83d');
+ // cachos pendentes em pares simétricos: fio com 2-3 flores balançando devagar
+ [-32,-24,-16,-8,8,16,24,32].forEach((dx,i)=>{const hx=ax+dx,hy=141+Math.abs(dx)*.14,
+   sway=Math.sin(t*1.25+i*1.7)*1.6,len=9+(i%3)*3;
+   line(hx,hy,hx+sway*.6,hy+len*.55,'#c98a00',1);
+   line(hx+sway*.6,hy+len*.55,hx+sway,hy+len,'#c98a00',1);
+   flower(hx+sway*.55,hy+len*.55+2,2.5,'#ffe873');
+   flower(hx+sway,hy+len+3,3,'#ffd83d')});
+ // tapete de pétalas sob a copa: camadas, algumas flores inteiras, faixa x 176..264
+ for(let i=0;i<170;i++){const x0=176+(i*37)%89,y0=330+(i*23)%44;
+   ell(x0,y0+1,2.7,1.7,'rgba(217,142,0,.55)');
    ell(x0,y0,2.5,1.6,i%4===0?'#ffe873':i%3?'#ffd83d':'#f7c948');
-   if(i%4===0)px(x0-1,y0-1,1.6,1.2,'#fff6bf')}}
-
+   if(i%5===0)px(x0-1,y0-1,1.6,1.2,'#fff6bf')}
+ for(let i=0;i<12;i++){const x0=182+(i*29)%78,y0=334+(i*17)%36;
+   flower(x0,y0,2.3,i%2?'#ffd83d':'#ffe873')}}
 
 function draw(t){
  // céu em faixas pixel
@@ -437,7 +498,12 @@ function draw(t){
  // borboletas detalhadas em voo curvo, com rastro sutil de pólen
  drawButterflies(t);
  // pétalas caindo do ipê
- petals.forEach(p=>{const yy=40+((p.y+t*16*p.s)%430),xx=p.x+Math.sin(t*1.4+p.p)*9-((yy-40)*.08);const rot=Math.sin(t*2.6+p.p);ell(xx,yy,1.6+Math.abs(rot)*2,2.6-Math.abs(rot)*.9,p.c);px(xx-1,yy-1,2,1,'#fff6bf')});
+ petals.forEach(p=>{const yy=40+((p.y+t*16*p.s)%430),xx=p.x+Math.sin(t*1.4+p.p)*9-((yy-40)*.08);
+  const rot=Math.sin(t*2.6+p.p),tilt=Math.cos(t*2.6+p.p); // pétala girando: abre, fecha e mostra os dois lados
+  ell(xx,yy+1,1.5+Math.abs(rot)*2.1,2.4-Math.abs(rot)*.8,'rgba(185,122,0,.45)');
+  ell(xx,yy,1.5+Math.abs(rot)*2.1,2.5-Math.abs(rot)*.85,tilt>0?p.c:'#ffe873');
+  if(Math.abs(rot)>.45)line(xx,yy-2.1+Math.abs(rot)*.7,xx,yy+2.1-Math.abs(rot)*.7,'rgba(185,122,0,.6)',.9);
+  px(xx-1,yy-1.4,2,1,'#fff6bf')});
  // faíscas suaves
  stars.forEach(([sx2,sy2,p])=>{const a=.35+.65*Math.abs(Math.sin(t*2+p));x.globalAlpha=a*.8;px(sx2,sy2,2,2,'#fff');px(sx2-2,sy2+1,6,1,'#fff6bf');px(sx2+1,sy2-2,1,6,'#fff6bf');x.globalAlpha=1});
 }
