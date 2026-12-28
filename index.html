@@ -103,6 +103,51 @@ function basket(cx,cy){shadow(cx,cy+21,19);
  px(cx-17,cy-1.4,34,3,'#8a5527');px(cx-17,cy-1.4,34,1.2,'#e0aa6e')}
 
 
+function strawberryTop(mx,my,s=1){tri(mx-4.6*s,my-2.6*s,mx+4.6*s,my-2.6*s,mx,my+6.2*s,'#d81b60');
+ ell(mx,my-2.8*s,4.8*s,2.8*s,'#ff5c8a');px(mx-2.4*s,my-.4*s,1.3*s,1.3*s,'#ffd7e6');px(mx+1.4*s,my+1.4*s,1.3*s,1.3*s,'#ffd7e6');px(mx-.5*s,my+3*s,1.2*s,1.2*s,'#ffd7e6');
+ ell(mx,my-5.8*s,3.6*s,1.9*s,'#43a047');line(mx,my-6.4*s,mx+1.6*s,my-9*s,'#2f7d32',1.2*s);px(mx-3.2*s,my-3.8*s,2*s,1.3*s,'rgba(255,255,255,.8)')}
+
+function cherryTop(mx,my,s=1){line(mx,my-3*s,mx+3.2*s,my-9*s,'#5d3a1a',1.2*s);ell(mx+4.4*s,my-8.6*s,2.8*s,1.5*s,'#43a047');
+ circ(mx,my,4.1*s,'#c21847');circ(mx-.8*s,my-.8*s,3.4*s,'#e83e6b');px(mx-2.2*s,my-2.4*s,1.8*s,1.8*s,'#fff');px(mx+1.2*s,my+1.2*s,1.3*s,1.3*s,'rgba(255,255,255,.65)')}
+
+function cake(cx,cy,kind){
+ // prato e sombra de contato
+ shadow(cx,cy+5,28);ell(cx,cy+3,27,5.2,'#dbeafe');ell(cx,cy+2,25,4.6,'#fff');ring(cx,cy+2.4,25.4,4.8,'#bcd7f5',1.1);ell(cx,cy+1.6,19,3.2,'#eef6ff');
+ const conf={
+  morango:{body:'#ff8fab',dark:'#e85d8a',layer:'#ffd7ec',cream:'#fff0f6',top:'#ff5c8a',drip:'#5d2d16'},
+  chocolate:{body:'#7a3f1d',dark:'#54270f',layer:'#a05a2c',cream:'#c98a4b',top:'#3f1d0d',drip:'#2e1408'},
+  cereja:{body:'#ffeef5',dark:'#e8a9bf',layer:'#ffc2d9',cream:'#ffffff',top:'#ffd7ec',drip:'#ff8fab'}
+ }[kind];
+ // corpo do bolo com camadas e sombreamento lateral
+ poly([[cx-21,cy-23],[cx+21,cy-23],[cx+19,cy],[cx-19,cy]],conf.body);
+ poly([[cx+11,cy-23],[cx+21,cy-23],[cx+19,cy],[cx+10,cy]],conf.dark);
+ px(cx-20,cy-15,39.4,3.2,conf.layer);px(cx-19.5,cy-7,38.6,3,conf.cream);
+ px(cx-20,cy-15,39.4,1,'rgba(255,255,255,.45)');px(cx-19.5,cy-7,38.6,1,'rgba(255,255,255,.4)');
+ line(cx-21,cy-23,cx-19,cy,'rgba(90,40,50,.35)',1.2);line(cx+21,cy-23,cx+19,cy,'rgba(90,40,50,.35)',1.2);
+ px(cx-16,cy-20,3,16,'rgba(255,255,255,.28)');
+ // topo elíptico e calda escorrendo pela frente
+ ell(cx,cy-23,21.5,6.4,conf.top);ell(cx-3,cy-24.5,15,4,'rgba(255,255,255,.22)');
+ px(cx-20.5,cy-23,41,3.4,conf.drip);
+ const drips=[-17,-11,-5,1,7,13,17],lens=[5,8,4,7,5,9,4];
+ drips.forEach((dx,i)=>{px(cx+dx-1.6,cy-21,3.2,lens[i],conf.drip);circ(cx+dx,cy-21+lens[i],1.7,conf.drip);px(cx+dx-1,cy-20,1,Math.max(2,lens[i]-2),'rgba(255,255,255,.35)')});
+ ring(cx,cy-23,21.5,6.4,'rgba(90,40,50,.25)',1);
+ if(kind==='morango'){
+  // morangos sobre a cobertura rosa, com calda de chocolate
+  strawberryTop(cx-12,cy-29,.92);strawberryTop(cx,cy-32,1.05);strawberryTop(cx+12,cy-29,.92);
+  for(let i=0;i<10;i++)px(cx-17+(i*7)%35,cy-26+((i*3)%5),2.2,1.2,i%2?'#5d2d16':'#fff');
+ }else if(kind==='chocolate'){
+  // cobertura de chocolate brilhante, raspas e pedacinhos
+  ell(cx-6,cy-25.5,9,2.4,'rgba(255,255,255,.28)');
+  for(let i=0;i<18;i++){const gx=cx-17+(i*11)%35,gy=cy-27+((i*5)%7);line(gx,gy,gx+3.4,gy-1.4,i%3?'#c98a4b':'#fff3e0',1.3)}
+  [[-12,-29],[0,-31],[12,-29]].forEach(([dx,dy])=>{poly([[cx+dx-4,cy+dy],[cx+dx+4,cy+dy],[cx+dx+3,cy+dy+5],[cx+dx-3,cy+dy+5]],'#54270f');px(cx+dx-2.6,cy+dy+.8,5.2,1.2,'#8a4b24')});
+ }else{
+  // cerejas com cabinho sobre cobertura clara e borda de chantilly rosa
+  for(let i=0;i<9;i++){const a=Math.PI*(.08+i*.105);circ(cx+Math.cos(a)*18.5,cy-23+Math.sin(a)*5,2.2,'#fff');circ(cx+Math.cos(a)*18.5,cy-24+Math.sin(a)*5,1.4,'#ffb3d9')}
+  cherryTop(cx-13,cy-29,.95);cherryTop(cx-4.5,cy-32,1);cherryTop(cx+4.5,cy-32,1);cherryTop(cx+13,cy-29,.95);cherryTop(cx,cy-27,.9);
+ }
+ // brilho final
+ px(cx-15,cy-20,4,1.6,'rgba(255,255,255,.55)');px(cx+13,cy-12,3,1.4,'rgba(255,255,255,.35)')}
+
 function butterfly(bx,by,t,c1,c2){const f=Math.abs(Math.sin(t*10+bx))*.62+.38;
  ell(bx-5.4*f,by-3,6.4*f,4.4,c1);ell(bx+5.4*f,by-3,6.4*f,4.4,c1);
  ell(bx-4.4*f,by+3.2,5.2*f,3.6,c2);ell(bx+4.4*f,by+3.2,5.2*f,3.6,c2);
@@ -328,13 +373,15 @@ function draw(t){
  for(let i=0;i<16;i++){const lx=120+(i*31)%140+Math.sin(t*.7+i)*3,ly=300+(i*19)%130;x.globalAlpha=.13;ell(lx,ly,11,4.6,'#fff3a6');x.globalAlpha=1}
  // personagens: gatinho, Kuromi, Hello Kitty
  kitten(54,330,t);kuromi(136,306,t);helloKitty(207,308,t);
- // comidas na frente
- cupcake(88,398,'#ff8fab','#fff');cupcake(178,400,'#4fc3f7','#ffd7ec');cupcake(132,424,'#b388ff','#fff3a6');
- sandwich(104,432);sandwich(164,436);juice(118,404,'#ff9f1c');juice(154,406,'#ff5c8a');basket(228,414);
- circ(70,438,6,'#e83e6b');circ(196,442,6,'#ff9f1c');px(68,433,2,2,'#fff');px(194,437,2,2,'#fff');
- // morangos, uvas e croissant extras
- [[82,420],[188,424],[146,448]].forEach(([mx,my])=>{tri(mx-4.4,my-3,mx+4.4,my-3,mx,my+6,'#e83e6b');ell(mx,my-3.4,4.6,2.6,'#ff5c8a');px(mx-2,my,1.2,1.2,'#ffd7e6');px(mx+1.6,my+2,1.2,1.2,'#ffd7e6');ell(mx,my-6,3.4,1.8,'#43a047')});
- ell(206,452,9,4.6,'#e8a558');ell(199,450.4,4.6,3.6,'#d98e4a');ell(213,450.4,4.6,3.6,'#d98e4a');line(202.4,448.4,202.4,455.6,'#b9793f',1.3);line(209.6,448.4,209.6,455.6,'#b9793f',1.3);
+ // comidas reorganizadas: cupcakes/sucos/cesta atrás, sanduíches no meio e os 3 bolos na frente
+ cupcake(78,388,'#ff8fab','#fff');cupcake(190,388,'#4fc3f7','#ffd7ec');
+ juice(114,394,'#ff9f1c');juice(154,394,'#ff5c8a');basket(231,390);
+ sandwich(99,411);sandwich(171,411);
+ circ(48,402,5.4,'#e83e6b');px(46,397.6,2,2,'#fff');
+ // 3 bolos: morango com chocolate, chocolate com chocolate por cima e cereja
+ cake(56,443,'morango');cake(135,449,'chocolate');cake(214,443,'cereja');
+ // moranguinhos e croissant nos espaços livres, sem apertar os bolos
+ strawberryTop(94,438,.72);strawberryTop(176,438,.72);
  // borboletas
  butterfly(78+Math.sin(t*.9)*26,205+Math.cos(t*1.3)*16,t,'#ff8fab','#ffd7ec');
  butterfly(190+Math.cos(t*.7)*30,178+Math.sin(t*1.1)*14,t+2,'#7ec8ff','#c3b2ff');
