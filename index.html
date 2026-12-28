@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v59: rabinhos da Kuromi e do gatinho mexendo -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v60: boquinhas com sorrisinho normal na Kuromi e na Hello Kitty -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -354,8 +354,13 @@ function kuromi(cx,cy,t){
  const b=blinkAt(t,.4);
  plushEye(cx-8,cy+10.6,b,-1,true);plushEye(cx+8,cy+10.6,b,1,true);
  ell(cx,cy+14.8,2.6,1.9,ink);ell(cx,cy+14.5,2.1,1.5,pink);px(cx-.9,cy+13.8,1.1,.9,'#fff');
- ring(cx,cy+18.6,1.55,1.75,ink,1);px(cx-.5,cy+17.7,1,.9,'#fff');
- tri(cx+1.7,cy+19.3,cx+3.3,cy+19.3,cx+2.5,cy+21.2,'#fff');
+ // boquinha com sorrisinho normal, pequeno e travesso, com presinha discreta
+ {let prev=null;for(let i=0;i<=12;i++){const u=i/12,a=Math.PI*(.12+.76*u);
+   const q=[cx+Math.cos(a)*3.7,cy+17.7+Math.sin(a)*2.35];
+   if(prev)line(prev[0],prev[1],q[0],q[1],ink,1.15);prev=q}
+  px(cx-4.25,cy+17.35,1.15,1.15,ink);px(cx+3.35,cy+17.35,1.15,1.15,ink);
+  tri(cx+1.75,cy+19.75,cx+3.05,cy+19.35,cx+2.45,cy+21.25,'#fff');
+  line(cx+1.75,cy+19.75,cx+2.45,cy+21.25,'rgba(36,31,43,.45)',.75)}
  // golinha pontuda com bolinhas rosa
  poly([[cx-20.6,cy+25.6],[cx-11,cy+28.6],[cx-6.8,cy+34.6],[cx,cy+29.6],[cx+6.8,cy+34.6],[cx+11,cy+28.6],[cx+20.6,cy+25.6],[cx+14.6,cy+31.6],[cx,cy+32.8],[cx-14.6,cy+31.6]],ink);
  poly([[cx-17.2,cy+26.8],[cx-10.2,cy+29.4],[cx-6.4,cy+32.6],[cx,cy+28.8],[cx+6.4,cy+32.6],[cx+10.2,cy+29.4],[cx+17.2,cy+26.8],[cx+12,cy+30.6],[cx,cy+31.4],[cx-12,cy+30.6]],hood);
@@ -401,10 +406,15 @@ function helloKitty(cx,cy,t){
  ell(bx-8.8,by-3.5,3.9,3,'#ffb3d9');ell(bx+9.7,by-1.3,3.5,2.8,'#ffc2d9');
  ring(bx-6.6,by-1.2,4.3,3.7,'rgba(194,24,71,.48)',1);ring(bx+7.5,by+.5,4.3,3.7,'rgba(194,24,71,.42)',1);
  circ(bx+.4,by,5,ink);circ(bx+.4,by-.4,4.2,pinkD);circ(bx-.7,by-1.6,2.2,'#ff8fab');px(bx-1.8,by-2.6,1.8,1.8,'#fff');
- // carinha simples do modelo: olhos finos, nariz amarelo, sem boca
+ // carinha simples do modelo: olhos finos, nariz amarelo e sorrisinho normal
  const b=blinkAt(t,2.1);
  plushEye(cx-9.2,cy+8.6,b,-1,false);plushEye(cx+9.2,cy+8.6,b,1,false);
  ell(cx,cy+15.8,4.2,3,ink);ell(cx,cy+15.4,3.5,2.4,'#ffc61a');px(cx-1.6,cy+14.3,2,1.3,'#fff3a6');
+ // boquinha pequena com sorrisinho normal, logo abaixo do nariz amarelo
+ {let prev=null;for(let i=0;i<=12;i++){const u=i/12,a=Math.PI*(.14+.72*u);
+   const q=[cx+Math.cos(a)*3.35,cy+19.55+Math.sin(a)*2.1];
+   if(prev)line(prev[0],prev[1],q[0],q[1],ink,1.1);prev=q}
+  px(cx-3.85,cy+19.25,1.1,1.1,ink);px(cx+3,cy+19.25,1.1,1.1,ink)}
  ell(cx-16.8,cy+16.4,3,1.8,'rgba(255,143,171,.55)');
  line(cx-24.6,cy+9.6,cx-15.8,cy+10.4,ink,1.1);line(cx-24.2,cy+14.8,cx-15.8,cy+14.4,ink,1.1);line(cx-22.6,cy+20,cx-15.8,cy+18.4,ink,1.1);
  line(cx+24.6,cy+9.6,cx+15.8,cy+10.4,ink,1.1);line(cx+24.2,cy+14.8,cx+15.8,cy+14.4,ink,1.1);line(cx+22.6,cy+20,cx+15.8,cy+18.4,ink,1.1);
