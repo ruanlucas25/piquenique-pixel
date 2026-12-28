@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v64: gatinho rosa deitado de brucos de verdade, corpo baixo e magrinho, patinhas esticadas na horizontal, olhando para a tela -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v65: gatinho rosa de sempre sentado como gato, mais bonitinho, olhando para a tela -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -231,72 +231,91 @@ function plushFeet(cx,base,dx,rx,fill,ink,pad){
   line(cx+s*dx+2.6,base-3.4,cx+s*dx+2.6,base+1,'rgba(160,120,140,.55)',1)});
 }
 
-function kitten(cx,cy,t){ // gatinho rosa DEITADO de brucos: corpo baixo/horizontal, cabeca baixa de frente para a tela, patinhas dianteiras esticadas para frente na horizontal
- shadow(cx,cy+42,30);
+function kitten(cx,cy,t){ // gatinho rosa de sempre, sentado como gato de verdade e mais bonitinho: peito ereto, patinhas juntinhas e rabinho enrolado com pontinha mexendo
+ shadow(cx,cy+42,23);
  const g='#ffb7d5',mid='#ff9ec7',d='#e86aa8',deep='#c94f8d',cream='#fff7fb',pale='#ffd7e8',ink='#8a4a6b';
- const breath=Math.sin(t*1.55)*.45;
- const capsule=(x1,y1,x2,y2,r,c)=>{const n=26;for(let i=0;i<=n;i++){const u=i/n;circ(x1+(x2-x1)*u,y1+(y2-y1)*u,r,c)}};
- // rabinho atras, deitado no chao pelo lado esquerdo; so a pontinha balanca
- const tailTipX=cx-34+Math.sin(t*2.25)*2.2,tailTipY=cy+20+Math.cos(t*2.25)*2.6;
- const tailPoint=u=>{const x0=cx-18,y0=cy+29,x1=cx-31,y1=cy+33,x2=tailTipX,y2=tailTipY;
-   const a=(1-u)*(1-u),b=2*(1-u)*u,c=u*u;return[a*x0+b*x1+c*x2,a*y0+b*y1+c*y2]};
- for(let i=0;i<=24;i++){const[tx,ty]=tailPoint(i/24);circ(tx,ty,3.1,ink)}
- for(let i=0;i<=24;i++){const[tx,ty]=tailPoint(i/24);circ(tx,ty-.35,2.25,(Math.floor(i/3)%2)?deep:g)}
- ell(tailTipX,tailTipY,3.6,3.1,ink);ell(tailTipX,tailTipY-.4,2.7,2.3,d);
- px(tailTipX-1.3,tailTipY-2,2.2,1.4,'#fff');
- // CORPO bem baixo e largo (muito mais largo que alto), descansando na toalha: sem peito ereto, sem tronco alto
- ell(cx,cy+26+breath*.2,27,11.5+breath*.3,ink);
- ell(cx,cy+25.2+breath*.2,25.6,10.5+breath*.3,g);
- ell(cx+11,cy+27,14,8.8,mid);
- ell(cx-12,cy+21.5,9.5,5.4,'rgba(255,255,255,.34)');
- // quadris/coxas recolhidos dos lados, achatados no chao
+ const breath=Math.sin(t*1.55)*.28;
+ // quadris/coxas traseiras dobradas, proporcionais e sem ficar gordo
+ ell(cx-12.2,cy+27,9.6,13.2,ink);ell(cx+12.2,cy+27,9.6,13.2,ink);
+ ell(cx-12.2,cy+26.4,8.6,12.3,g);ell(cx+12.2,cy+26.4,8.6,12.3,mid);
+ ell(cx-15.4,cy+29,4.8,9.2,'rgba(255,255,255,.30)');ell(cx+15.6,cy+29,4.3,8.8,'rgba(201,79,141,.20)');
+ [-1,1].forEach(s=>{for(let i=0;i<3;i++){
+   line(cx+s*(16.4-i*2),cy+20+i*4.4,cx+s*(12.8-i*1.6),cy+24+i*4.4,d,1.45);
+   line(cx+s*(17-i*2),cy+21.5+i*4.4,cx+s*(13.5-i*1.5),cy+25.3+i*4.4,'rgba(255,247,251,.55)',.9)}});
+ // tronco afunilado de gato sentado: ombros estreitos, peito ereto, cinturinha suave
+ poly([[cx-10,cy+4],[cx+10,cy+4],[cx+15,cy+37],[cx-15,cy+37]],ink);
+ poly([[cx-8.9,cy+5],[cx+8.9,cy+5],[cx+13.9,cy+36],[cx-13.9,cy+36]],g);
+ poly([[cx+4.4,cy+5],[cx+8.9,cy+5],[cx+13.9,cy+36],[cx+6.8,cy+36]],mid);
+ ell(cx,cy+13+breath*.25,10.1,9.4,g);ell(cx+4.5,cy+15,6.1,8.9,mid);
+ // peitinho clarinho e fofinho atrás das patinhas
+ ell(cx,cy+21,6.4,14.3,cream);ell(cx-2.1,cy+17,3.2,10.3,'#fff');
+ tri(cx-5.4,cy+8.5,cx,cy+15.8,cx+5.4,cy+8.5,cream);
+ tri(cx-4,cy+13.5,cx,cy+19.2,cx+4,cy+13.5,'#fff');
+ // coraçãozinho discreto no peito, atrás das patas dianteiras
+ circ(cx-1.7,cy+17.4,1.55,'rgba(255,92,158,.55)');circ(cx+1.7,cy+17.4,1.55,'rgba(255,92,158,.55)');
+ tri(cx-3,cy+18,cx+3,cy+18,cx,cy+21.6,'rgba(255,92,158,.55)');
+ // rabinho enrolado ao redor da base; só a pontinha do lado direito levanta e balança
+ const wag=Math.sin(t*2.35),tipLift=(wag*.5+.5)*3.4,tipX=cx+19.7+wag*1.15,tipY=cy+35.2-tipLift;
+ const tailPt=u=>{
+   let tx=cx-18.4+u*37.2,ty=cy+35.1+Math.sin(u*Math.PI)*6.2-Math.pow(Math.abs(u-.5)*2,2)*1.1;
+   if(u>.72){const k=(u-.72)/.28,e=k*k;tx+=(tipX-(cx+18.8))*e;ty+=(tipY-(cy+34.9))*e}
+   return[tx,ty]};
+ for(let i=0;i<=28;i++){const[tx,ty]=tailPt(i/28);circ(tx,ty,2.9,ink)}
+ for(let i=0;i<=28;i++){const[tx,ty]=tailPt(i/28);circ(tx,ty-.38,2.12,(Math.floor(i/3)%2)?deep:g)}
+ ell(tipX,tipY,3.25,2.95,ink);ell(tipX,tipY-.42,2.48,2.18,d);
+ line(tipX-1.35,tipY-1.6,tipX+1.35,tipY+.9,deep,1.05);
+ px(tipX-1.8,tipY-2.15,2.2,1.45,'#fff');
+ // patas traseiras dobradas dos lados, com almofadinhas
  [-1,1].forEach(s=>{
-   ell(cx+s*20,cy+29,9.5,7.6,ink);
-   ell(cx+s*20,cy+28.4,8.6,6.8,s<0?g:mid);
-   ell(cx+s*25,cy+35,6.8,3.8,ink);
-   ell(cx+s*25,cy+34.5,5.9,3,s<0?pale:cream);
-   line(cx+s*23.2,cy+32.2,cx+s*23.2,cy+36.8,'rgba(138,74,107,.6)',1);
-   line(cx+s*26.2,cy+32,cx+s*26.2,cy+36.7,'rgba(138,74,107,.5)',1);
-   for(let i=0;i<3;i++)line(cx+s*(15+i*3),cy+20.5+i*2.1,cx+s*(19.5+i*2.6),cy+24+i*2.1,d,1.4)});
- // listrinhas suaves ao longo das costas baixas
- [-1,1].forEach(s=>{for(let i=0;i<4;i++)
-   line(cx+s*(10+i*3.8),cy+15.5+i*1.1,cx+s*(13.5+i*3.6),cy+20+i*1.5,d,1.45)});
- // peitinho clarinho achatado entre a cabeca baixa e as patinhas
- ell(cx,cy+25,8.8,6.4,cream);ell(cx-3,cy+23,4.8,4.4,'#fff');
- // PATINHAS DIANTEIRAS esticadas para frente NA HORIZONTAL (diagonal baixa em direcao a parte de baixo da tela), apoiadas no chao; nada de colunas verticais
+   ell(cx+s*16.8,cy+37.8,7,3.8,ink);
+   ell(cx+s*16.8,cy+37.3,6.1,3,s<0?cream:pale);
+   ell(cx+s*14.1,cy+36.3,3,1.55,'#fff');
+   ell(cx+s*18.7,cy+38.1,1.55,1.15,'rgba(255,92,158,.62)');
+   line(cx+s*19.3,cy+35.4,cx+s*19.3,cy+39,'rgba(138,74,107,.62)',1);
+   line(cx+s*16.7,cy+35.1,cx+s*16.7,cy+38.8,'rgba(138,74,107,.52)',1)});
+ // patas dianteiras retas, paralelas e juntinhas na frente do peito
  [-1,1].forEach(s=>{
-   const x1=cx+s*6.5,y1=cy+26,x2=cx+s*8,y2=cy+38;
-   capsule(x1,y1+1.1,x2,y2+1.1,4.2,ink);
-   capsule(x1,y1,x2,y2,3.3,s<0?pale:'#ffc2da');
-   capsule(x1-1.2,y1+1,x2-1.4,y2-1.6,1,'rgba(255,255,255,.8)');
-   // listrinhas atravessadas na patinha esticada
-   [.34,.58,.8].forEach(u=>{const lx=x1+(x2-x1)*u,ly=y1+(y2-y1)*u;
-     line(lx-3.2,ly,lx+3.2,ly-.5,d,1.3)});
-   // patinha da frente deitada na toalha, larga e achatada, com dedinhos
-   ell(x2,y2+2.4,6.4,4.1,ink);
-   ell(x2,y2+1.9,5.5,3.3,pale);
-   ell(x2-1.2,y2+.4,3,1.5,'#fff');
-   line(x2-2,y2-.4,x2-2,y2+4.8,'rgba(138,74,107,.65)',1);
-   line(x2+.2,y2-.6,x2+.2,y2+5,'rgba(138,74,107,.55)',1);
-   line(x2+2.4,y2-.4,x2+2.4,y2+4.8,'rgba(138,74,107,.65)',1)});
- // CABECA BAIXA, na altura do corpo, de frente olhando para a tela
- const hy=cy+7;
- tri(cx-14,hy-7,cx-6,hy-20,cx-1,hy-4,ink);tri(cx+14,hy-7,cx+6,hy-20,cx+1,hy-4,ink);
- tri(cx-12.5,hy-7,cx-6.6,hy-17.8,cx-2.6,hy-5.4,g);tri(cx+12.5,hy-7,cx+6.6,hy-17.8,cx+2.6,hy-5.4,mid);
- tri(cx-10,hy-7.4,cx-7.2,hy-15.2,cx-4.6,hy-6.6,'#ff5c9e');tri(cx+10,hy-7.4,cx+7.2,hy-15.2,cx+4.6,hy-6.6,'#ff5c9e');
- px(cx-8.8,hy-15.8,1.5,3,'rgba(255,255,255,.65)');px(cx+7.4,hy-15.8,1.5,3,'rgba(255,255,255,.5)');
- ell(cx,hy+1,18.5,13.8,ink);ell(cx,hy+.4,17.4,13,g);
- ell(cx+8.5,hy+2.6,8.4,10.2,mid);ell(cx,hy+6,11.6,7.8,cream);
- tuft(cx-17.5,hy-1,.75,g,-1);tuft(cx+17.5,hy-1,.75,mid,1);
- tuft(cx-16.8,hy+5.4,.58,g,-1);tuft(cx+16.8,hy+5.4,.58,mid,1);
- for(let i=-1;i<=1;i++)line(cx+i*5.4,hy-11.4,cx+i*4.6,hy-7.4,d,1.8);
- ell(cx-11.6,hy+6.8,3.2,2,'rgba(255,92,158,.42)');ell(cx+11.6,hy+6.8,3.2,2,'rgba(255,92,158,.42)');
- const b=blinkAt(t,1.3);plushEye(cx-6.7,hy-1.8,b,-1,true);plushEye(cx+6.7,hy-1.8,b,1,true);
- ell(cx,hy+6.2,6.1,3.7,'#fff');
- tri(cx-2,hy+3.1,cx+2,hy+3.1,cx,hy+5.7,'#ff4f92');px(cx-.8,hy+3.3,1.3,.9,'#ffd7e6');
- [-1,1].forEach(s=>{let prev=null;for(let a=Math.PI;a>=0;a-=.32){const q=[cx+s*2.25+Math.cos(a)*2.15,hy+6.5+Math.sin(a)*1.6];if(prev)line(prev[0],prev[1],q[0],q[1],deep,1);prev=q}});
- line(cx-9.6,hy+5.7,cx-18.4,hy+4.7,ink,1);line(cx-9.6,hy+8.2,cx-17.8,hy+9.2,ink,1);
- line(cx+9.6,hy+5.7,cx+18.4,hy+4.7,ink,1);line(cx+9.6,hy+8.2,cx+17.8,hy+9.2,ink,1);
+   ell(cx+s*4.1,cy+26.2,3.75,12.3,ink);
+   ell(cx+s*4.1,cy+25.7,2.92,11.5,s<0?pale:'#ffc2da');
+   px(cx+s*4.1-1.6,cy+16.5,1.3,16.8,'rgba(255,255,255,.74)');
+   line(cx+s*2.2,cy+21.5,cx+s*5.9,cy+20.5,d,1.2);
+   line(cx+s*2.2,cy+27.5,cx+s*5.9,cy+26.5,d,1.2);
+   ell(cx+s*4.1,cy+38.2,4.2,3.2,ink);
+   ell(cx+s*4.1,cy+37.8,3.42,2.5,pale);ell(cx+s*4.1,cy+36.9,2.4,1.22,'#fff');
+   ell(cx+s*4.1,cy+38.65,1.45,.95,'rgba(255,92,158,.58)');
+   line(cx+s*4.1-1.5,cy+36.2,cx+s*4.1-1.5,cy+39.1,'rgba(138,74,107,.65)',1);
+   line(cx+s*4.1+1.5,cy+36.2,cx+s*4.1+1.5,cy+39.1,'rgba(138,74,107,.65)',1)});
+ line(cx,cy+17,cx,cy+36.4,'rgba(138,74,107,.55)',1.1);
+ // orelhinhas de gato com dentro rosa e brilhinho
+ tri(cx-14,cy-12,cx-5.5,cy-23.4,cx-1,cy-8,ink);tri(cx+14,cy-12,cx+5.5,cy-23.4,cx+1,cy-8,ink);
+ tri(cx-12.4,cy-12,cx-6.1,cy-21,cx-2.6,cy-9.4,g);tri(cx+12.4,cy-12,cx+6.1,cy-21,cx+2.6,cy-9.4,mid);
+ tri(cx-10,cy-12.4,cx-6.7,cy-18.4,cx-4.4,cy-10.6,'#ff5c9e');tri(cx+10,cy-12.4,cx+6.7,cy-18.4,cx+4.4,cy-10.6,'#ff5c9e');
+ px(cx-8.2,cy-19,1.5,3.2,'rgba(255,255,255,.68)');px(cx+6.8,cy-19,1.5,3.2,'rgba(255,255,255,.52)');
+ // florzinha pequenininha na orelhinha esquerda, só para deixar mais bonitinho
+ {const fx=cx-12.7,fy=cy-14.2;
+  for(let k=0;k<5;k++){const a=k/5*Math.PI*2-.5;circ(fx+Math.cos(a)*2.15,fy+Math.sin(a)*2.15,1.85,'#fff');circ(fx+Math.cos(a)*2.15,fy+Math.sin(a)*2.15-.35,1.35,'#ffd7ec')}
+  circ(fx,fy,1.55,'#ffc61a');px(fx-.8,fy-1.1,1.1,1.1,'#fff3a6')}
+ // cabecinha redonda de gato, parada e olhando para a tela
+ ell(cx,cy-2,17.5,14.5,ink);ell(cx,cy-2.6,16.4,13.6,g);
+ ell(cx+8,cy,8,11,mid);ell(cx,cy+3.2,11,8.2,cream);
+ ell(cx-8.8,cy-10.4,5.8,3.2,'rgba(255,255,255,.38)');
+ tuft(cx-16.5,cy-4,.8,g,-1);tuft(cx+16.5,cy-4,.8,mid,1);
+ tuft(cx-15.8,cy+3,.62,g,-1);tuft(cx+15.8,cy+3,.62,mid,1);
+ // topetinho e listrinhas suaves da testa
+ tri(cx-2.6,cy-15.7,cx,cy-19,cx+2.6,cy-15.7,g);
+ for(let i=-1;i<=1;i++)line(cx+i*5.2,cy-15.2,cx+i*4.4,cy-10.8,d,1.75);
+ // bochechinhas rosadas bonitinhas
+ cheekCluster(cx-11.2,cy+4.7,'rgba(255,111,165,.58)');
+ cheekCluster(cx+11.2,cy+4.7,'rgba(255,111,165,.58)');
+ const b=blinkAt(t,1.3);plushEye(cx-6.4,cy-4.4,b,-1,true);plushEye(cx+6.4,cy-4.4,b,1,true);
+ if(b<.65){px(cx-7.5,cy-7.6,1.25,1.25,'#fff');px(cx+5.3,cy-7.6,1.25,1.25,'#fff')}
+ // focinho, narizinho e boquinha ω
+ ell(cx,cy+3.6,5.9,3.75,'#fff');
+ tri(cx-1.95,cy+.35,cx+1.95,cy+.35,cx,cy+3.15,'#ff4f92');px(cx-.85,cy+.55,1.35,.95,'#ffd7e6');
+ [-1,1].forEach(s=>{let prev=null;for(let a=Math.PI;a>=0;a-=.3){const q=[cx+s*2.18+Math.cos(a)*2.08,cy+3.95+Math.sin(a)*1.68];if(prev)line(prev[0],prev[1],q[0],q[1],deep,1.05);prev=q}});
+ // bigodinhos fininhos
+ line(cx-9.2,cy+3.1,cx-17.8,cy+1.9,'rgba(138,74,107,.82)',.95);line(cx-9.2,cy+5.8,cx-17.2,cy+6.9,'rgba(138,74,107,.82)',.95);
+ line(cx+9.2,cy+3.1,cx+17.8,cy+1.9,'rgba(138,74,107,.82)',.95);line(cx+9.2,cy+5.8,cx+17.2,cy+6.9,'rgba(138,74,107,.82)',.95);
 }
 
 function kuromi(cx,cy,t){
@@ -613,7 +632,7 @@ function draw(t){
  // luz filtrada do ipê sobre grama e toalha
  for(let i=0;i<16;i++){const lx=120+(i*31)%140+Math.sin(t*.7+i)*3,ly=300+(i*19)%130;x.globalAlpha=.13;ell(lx,ly,11,4.6,'#fff3a6');x.globalAlpha=1}
  // personagens: gatinho, Kuromi, Hello Kitty
- kitten(54,333,t);kuromi(136,304,t);helloKitty(207,306,t);
+ kitten(54,326,t);kuromi(136,304,t);helloKitty(207,306,t);
  // comidas reorganizadas: cupcakes/sucos/cesta atrás, sanduíches no meio e os 3 bolos na frente
  cupcake(78,388,'#ff8fab','#fff');cupcake(190,388,'#4fc3f7','#ffd7ec');
  juice(114,394,'#ff9f1c');juice(154,394,'#ff5c8a');basket(231,390);
