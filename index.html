@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v72: movimentos dos coelhinhos melhorados (ciclo preso a distancia, antecipacao, estica/achata, orelhas com atraso, sombra, poeirinha, curvas, velocidades variadas) -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v73: cenario com profundidade (colinas em camadas, arvores distantes, cerca, caminho, grama em perspectiva, luz e sombras) -->
 <style>html,body{margin:0;height:100%;background:#8fd4ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated;filter:saturate(1.14) contrast(1.045) brightness(1.015)}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -32,6 +32,55 @@ function cloud(cx,cy,s){
  // contorno inferior limpo (linha de sombra pixelada)
  for(let i=-18;i<=18;i+=3)px(cx+i*s,cy+(7-Math.abs(i)*.05)*s,2.2*s,1.2*s,'rgba(140,190,230,.35)');
  px(cx-15*s,cy-1*s,5*s,2*s,'rgba(220,239,255,.8)');px(cx+12*s,cy,5*s,2*s,'rgba(220,239,255,.8)')}
+
+
+// ===== Cenário com profundidade (v73) =====
+// Colina ondulada preenchida até yBase: camada distante mais clara (perspectiva aérea)
+function hill(yTop,amp,yBase,c,phase){
+ const pts=[];
+ for(let hx=0;hx<=270;hx+=6)pts.push([hx,yTop+Math.sin(hx*.021+phase)*amp+Math.sin(hx*.047+phase*2)*amp*.45]);
+ pts.push([270,yBase],[0,yBase]);poly(pts,c);
+ // brilho suave na crista, do lado do sol
+ for(let hx=2;hx<268;hx+=5){const hy=yTop+Math.sin(hx*.021+phase)*amp+Math.sin(hx*.047+phase*2)*amp*.45;
+  px(hx,hy+1,3.4,1.3,'rgba(255,255,220,.28)')}}
+// Árvore distante: tronco curto e copa redonda em camadas, cores lavadas pelo ar
+function farTree(tx,ty,sc,c1,c2){
+ ell(tx+2*sc,ty+1,9*sc,2.2*sc,'rgba(35,90,40,.20)');
+ px(tx-1.1*sc,ty-13*sc,2.2*sc,13*sc,'#8a6a4a');
+ ell(tx,ty-19*sc,11*sc,9*sc,c2);ell(tx-7*sc,ty-14*sc,7.5*sc,6*sc,c1);
+ ell(tx+7*sc,ty-14*sc,7.5*sc,6*sc,c1);ell(tx-2*sc,ty-23*sc,7*sc,5.5*sc,c1);
+ ell(tx-4*sc,ty-22*sc,4.5*sc,3*sc,'rgba(255,255,225,.35)');
+ ell(tx+5*sc,ty-12*sc,5*sc,3.4*sc,'rgba(30,90,45,.22)')}
+// Arbusto de fundo com florzinhas
+function bgBush(bx,by,sc,c){
+ ell(bx+2,by+1,13*sc,3*sc,'rgba(35,90,40,.22)');
+ ell(bx,by-4*sc,12*sc,6.5*sc,c);ell(bx-8*sc,by-2*sc,7*sc,4.5*sc,c);
+ ell(bx+8*sc,by-2*sc,7*sc,4.5*sc,c);ell(bx-3*sc,by-8*sc,7*sc,4.5*sc,'rgba(255,255,225,.20)');
+ for(let i=0;i<6;i++){const fx=bx-9*sc+i*3.6*sc,fy=by-(3+(i*7)%6)*sc;
+  circ(fx,fy,1.25*sc,['#ffd7ec','#fff','#ff8fab'][i%3])}}
+// Cerca de madeira ao fundo, com portãozinho no centro (atrás da cabana e do ipê)
+function backFence(t){
+ const y0=240,y1=262;
+ // sombra da cerca no chão, deslocada para longe do sol
+ px(0,y1+2,270,3,'rgba(35,90,40,.18)');
+ // travessas horizontais com luz em cima e sombra embaixo
+ [y0+4,y0+13].forEach(ry=>{px(0,ry,270,2.6,'#a97c50');px(0,ry,270,1,'#d9b183');
+  px(0,ry+1.8,270,.9,'#7a5636')});
+ // mourões com ponta arredondada, espaçados; vão do portão entre x=122 e x=148
+ for(let fx=4;fx<=266;fx+=17.5){
+  if(fx>116&&fx<154)continue;
+  px(fx,y0,4.6,y1-y0,'#8a6238');px(fx,y0,1.6,y1-y0,'#c49a68');
+  px(fx+3.2,y0,1.4,y1-y0,'#66452a');
+  ell(fx+2.3,y0,2.5,2,'#a97c50');px(fx+.6,y0-1.6,3.4,1.4,'#d9b183');
+  px(fx-.6,y1-1,5.8,2,'rgba(35,90,40,.25)')}
+ // portãozinho entreaberto no centro, com ripas verticais e dobradiça
+ const gx=124,gw=22,swing=Math.sin(t*.7)*1.2;
+ px(gx-3,y0-2,5,y1-y0+2,'#7a5636');px(gx+gw-2,y0-2,5,y1-y0+2,'#7a5636');
+ ell(gx-.5,y0-2,2.8,2.2,'#a97c50');ell(gx+gw+.5,y0-2,2.8,2.2,'#a97c50');
+ for(let i=0;i<4;i++){const rx=gx+1+i*5.4+swing*(i/3);
+  px(rx,y0+2,3.6,y1-y0-3,'#9a6f45');px(rx,y0+2,1.2,y1-y0-3,'#d9b183')}
+ px(gx,y0+5,gw,2.2,'#8a6238');px(gx,y0+15,gw,2.2,'#8a6238');
+ circ(gx+gw-3.4,y0+11,1.5,'#5d3a1a')}
 
 function eye(cx,cy,blink,dir=1,gx=0,gy=0){const open=1-blink,h=Math.max(.55,4.25*open),w=2.15+blink*.55;
  ell(cx+gx,cy+gy,w,h,'#2b2430');
@@ -918,13 +967,51 @@ function draw(t){
  // nuvens andando devagar sem parar (volta suave pela borda), tamanhos variados
  const wrapX=(base,speed)=>((base+t*speed)%360)-45;
  cloud(wrapX(135,4.2),42,.82);cloud(wrapX(205,3.1),76,.62);cloud(wrapX(40,2.5),108,.52);cloud(wrapX(160,1.9),24,.44);
- ell(35,262,95,42,'#7ed37a');ell(235,258,105,46,'#68c95e');ell(120,268,90,34,'rgba(150,225,120,.55)');px(0,252,270,228,'#5cb84e');
- for(let i=0;i<10;i++)px(0,252+i*23,270,11,i%2?'#55ad47':'#67c255');
- // manchas de luz e sombra na grama (textura viva, sem borrão)
- for(let i=0;i<46;i++){const lx=(i*59)%262+4,ly=262+(i*43)%208;
-   x.globalAlpha=.16;ell(lx,ly,13+(i%4)*4,4.6,i%2?'#c9f29b':'#2f7d32');x.globalAlpha=1}
- for(let i=0;i<520;i++){const gx=(i*41)%270,gy=256+(i*67)%220;
-   px(gx,gy,1.7,2.6,['rgba(255,255,190,.35)','rgba(20,90,35,.30)','rgba(150,235,120,.45)'][i%3])}
+ // ===== profundidade: colinas, árvores distantes, cerca e grama em perspectiva =====
+ // colinas em camadas (a mais longe, mais clara e azulada: perspectiva aérea)
+ hill(196,10,266,'#a9dcb8',1.2);
+ hill(216,9,270,'#8fd09a',4.0);
+ // arvorezinhas distantes sobre as colinas, menores e lavadas
+ farTree(118,232,.72,'#7fb98a','#6aa878');farTree(152,226,.6,'#8fc49a','#74b184');
+ farTree(178,234,.8,'#76b183','#639e70');farTree(96,238,.55,'#8fc49a','#74b184');
+ farTree(204,240,.62,'#7fb98a','#6aa878');
+ hill(236,7,276,'#74c47e',2.3);
+ // névoa de luz no horizonte, separando fundo e primeiro plano
+ px(0,246,270,10,'rgba(235,250,225,.35)');px(0,254,270,5,'rgba(235,250,225,.22)');
+ // grama em perspectiva: faixas que crescem e escurecem vindo para a frente
+ const groundCols=['#8fd97e','#82d171','#76c864','#6abe57','#5fb44d','#55aa45','#4c9f3e','#439436'];
+ let gy0=252;
+ groundCols.forEach((c,i)=>{const gh=7+i*i*1.55+i*6;px(0,gy0,270,gh+2,c);gy0+=gh});
+ px(0,gy0,270,480-gy0,'#3e8a34');
+ // listras de grama cortada convergindo para o horizonte (profundidade)
+ for(let i=0;i<9;i++){const tx=15+i*30;
+  poly([[135+(tx-135)*.16,254],[135+(tx+15-135)*.16,254],[tx+15,480],[tx,480]],
+   i%2?'rgba(255,255,200,.07)':'rgba(20,90,35,.07)')}
+ // cerca e arbustos ao fundo (a cabana e o ipê desenham por cima)
+ backFence(t);
+ bgBush(108,266,.8,'#4e9e52');bgBush(166,268,.9,'#459548');bgBush(196,264,.7,'#57aa58');
+ bgBush(84,270,.65,'#57aa58');
+ // caminho de terra e pedras do portão até a toalha, alargando em perspectiva
+ poly([[128,262],[142,262],[154,320],[116,320]],'#dfc491');
+ poly([[128,262],[132,262],[126,320],[116,320]],'rgba(255,246,214,.5)');
+ poly([[138,262],[142,262],[154,320],[144,320]],'rgba(160,116,64,.35)');
+ for(let i=0;i<9;i++){const u=i/8,py=266+u*50,cxp=135+Math.sin(u*5)*3*(0.4+u),pw=5+u*10;
+  ell(cxp,py+1.4,pw,2.2+u*2.4,'rgba(120,84,40,.30)');
+  ell(cxp,py,pw*.82,2+u*2.2,i%2?'#ecd9ac':'#d9bd82');
+  ell(cxp-pw*.3,py-.8,pw*.45,1.1+u,'rgba(255,255,255,.55)')}
+ // pedrinhas e tufos nas bordas do caminho
+ for(let i=0;i<16;i++){const u=i/15,py=264+u*54,side=i%2?1:-1;
+  const ex=135+side*(11+u*17)+((i*7)%5-2);
+  circ(ex,py,1.4+u*1.6,i%3?'#cfd6dd':'#aeb8c2');px(ex-1,py-1.4,1.6,1.1,'#fff');
+  tri(ex+side*3,py+2,ex+side*5,py-3-u*4,ex+side*7,py+2,i%2?'#57b84a':'#43963c')}
+ // manchas de luz e sombra na grama, maiores perto da câmera
+ for(let i=0;i<52;i++){const lx=(i*59)%262+4,ly=260+(i*43)%212,sc=.55+(ly-252)/228;
+   x.globalAlpha=.15;ell(lx,ly,(11+(i%4)*4)*sc,4.8*sc,i%2?'#d8f7a8':'#2f7d32');x.globalAlpha=1}
+ // textura da grama com escala por profundidade: pontinhos longe, fios perto
+ for(let i=0;i<620;i++){const gx=(i*41)%270,gy=256+(i*67)%220,sc=.5+(gy-252)/228;
+   px(gx,gy,1.5*sc+0.6,(2.2*sc+1),['rgba(255,255,190,.35)','rgba(20,90,35,.30)','rgba(150,235,120,.45)'][i%3])}
+ // sombras longas e suaves da cerca e dos arbustos no chão
+ for(let i=0;i<8;i++){x.globalAlpha=.10;ell(24+i*34,272+(i%3)*5,20,4,'#1e5c2a');x.globalAlpha=1}
  cabin(t);ipe(t);
  // grama com textura: fios e tufos em camadas
  grass.forEach(([gx,gy,h,c])=>px(gx,gy,1.6,h,c));
@@ -980,6 +1067,19 @@ function draw(t){
  cake(56,443,'morango');cake(135,449,'chocolate');cake(214,443,'cereja');
  // moranguinhos e croissant nos espaços livres, sem apertar os bolos
  strawberryTop(94,438,.72);strawberryTop(176,438,.72);
+ // primeiro plano: tufos grandes e flores nos cantos de baixo, emoldurando a cena
+ [[8,478],[26,480],[244,480],[262,478]].forEach(([fx,fy],i)=>{
+  for(let k=0;k<7;k++){const bx=fx-12+k*4,bh=16+((k*7+i*3)%13);
+   tri(bx,fy,bx+2.4,fy-bh,bx+5,fy,k%2?'#2f7d32':'#43963c');
+   line(bx+2.4,fy-bh+2,bx+2.4,fy-4,'rgba(180,240,150,.5)',1)}
+  circ(fx-6,fy-12,2.6,i%2?'#ff8fab':'#fff');circ(fx-6,fy-12,1.2,'#ffd83d');
+  circ(fx+7,fy-9,2.2,i%2?'#fff':'#ffd7ec');circ(fx+7,fy-9,1,'#ffc61a')});
+ // pedras grandes nos cantos, com luz e sombra
+ [[20,466],[250,466]].forEach(([rx,ry])=>{
+  ell(rx+2,ry+4,13,4,'rgba(25,80,35,.30)');
+  ell(rx,ry,12,7,'#b9c4cf');ell(rx-3,ry-2.6,7.5,4.4,'#dde6ee');
+  ell(rx+5,ry+1.6,6,3.6,'#93a3b2');px(rx-8,ry-4.6,5,1.8,'#fff');
+  line(rx-9,ry+2,rx+8,ry+3.4,'rgba(90,105,120,.5)',1.1)});
  // coelhinhos na frente só abaixo dos bolos, correndo ao redor da toalha
  drawRabbits(t,true);
  // borboletas detalhadas em voo curvo, com rastro sutil de pólen
