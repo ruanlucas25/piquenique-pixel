@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v47: feições/expressões, pelúcia/costura, comida e ipê aprimorados com a biblioteca de 2173 ferramentas -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Piquenique Pixel</title><!-- v48: ipê e cabana alinhados por eixo/medidas; feições e restante da v47 preservados -->
 <style>html,body{margin:0;height:100%;background:#bfe8ff;overflow:hidden}canvas{display:block;width:100dvw;height:100dvh;image-rendering:pixelated}</style></head>
 <body><canvas id="c" width="540" height="960"></canvas><script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
@@ -16,8 +16,8 @@ function poly(pts,c){const ys=pts.map(p=>p[1]);for(let yy=Math.min(...ys);yy<=Ma
 const grass=[],flowers=[],petals=[],canopy=[],roses=[];
 for(let i=0;i<700;i++)grass.push([R(0,270),R(252,478),R(2,5),['#57b84a','#6fca58','#43963c','#83d96b'][i%4]]);
 for(let i=0;i<90;i++)flowers.push([R(2,268),R(262,474),['#fff','#ffd7ec','#fff3a6','#ffb3d9'][i%4]]);
-for(let i=0;i<46;i++)petals.push({x:R(120,270),y:R(40,470),s:R(.55,1.25),p:R(0,6.28),c:['#ffd83d','#ffcf1f','#ffe873','#f7b731'][i%4]});
-for(let i=0;i<260;i++){const a=R(0,6.28),r=Math.sqrt(rnd());canopy.push([205+Math.cos(a)*r*72,92+Math.sin(a)*r*58,R(4,9),['#ffcf1f','#ffd83d','#ffe873','#f7b731','#fff0a0'][i%5]])}
+for(let i=0;i<46;i++)petals.push({x:R(178,262),y:R(64,470),s:R(.55,1.25),p:R(0,6.28),c:['#ffd83d','#ffcf1f','#ffe873','#f7b731'][i%4]});
+for(let i=0;i<260;i++){const a=R(0,6.28),r=Math.sqrt(rnd());canopy.push([222+Math.cos(a)*r*37,104+Math.sin(a)*r*42,R(3.2,6.6),['#ffcf1f','#ffd83d','#ffe873','#f7b731','#fff0a0'][i%5]])}
 for(let i=0;i<70;i++)roses.push([i%2?R(2,52):R(218,268),R(392,468),['#e83e6b','#ff5c8a','#c21847','#ff8fab'][i%4]]);
 const stars=[];for(let i=0;i<36;i++)stars.push([R(8,262),R(238,452),R(0,6.28)]);
 function cloud(cx,cy,s){ell(cx,cy,24*s,9*s,'#ffffff');ell(cx-15*s,cy+3*s,15*s,7*s,'#eef8ff');ell(cx+16*s,cy+3*s,16*s,7*s,'#ffffff');ell(cx+2*s,cy-6*s,14*s,8*s,'#ffffff')}
@@ -182,33 +182,83 @@ function helloKitty(cx,cy,t){const bob=Math.sin(t*1.7+1.2)*1.1,sq=Math.sin(t*1.7
  circ(cx,cy+22,5,'#ffd83d');px(cx-2,cy+20,3,3,'#fff');circ(cx,cy+31,2.4,'#fff');circ(cx,cy+39,2.4,'#fff')}
 
 
-function cabin(t){tri(8,248,52,168,96,248,'#fff3e0');tri(8,248,52,168,52,248,'#ffe3ee');
- for(let i=1;i<6;i++){const y=168+i*13.4,w=i*7.4;line(52-w,y,52+w,y,'rgba(194,24,71,.16)',1.4)} // tábuas
- line(8,248,52,168,'#c21847',3);line(96,248,52,168,'#c21847',3);line(52,168,52,248,'#e8b4c8',2);
- for(let i=0;i<9;i++){circ(13+i*4.9,243-i*8.6,2.6,'#ff8fab');circ(91-i*4.9,243-i*8.6,2.6,'#ff8fab')} // acabamento
- tri(38,248,52,205,66,248,'#8a5527');tri(43,248,52,214,61,248,'#5d3a1a');
- line(52,214,52,248,'#3d2610',1.6);circ(57.4,234,1.8,'#ffd83d');
- circ(52,192,5.6,'#bfe8ff');ring(52,192,5.6,5.6,'#c21847',1.8);
- line(52,187,52,197,'#c21847',1.2);line(47,192,57,192,'#c21847',1.2);
- tri(47.2,188,50.4,188,47.6,196,'#ff8fab');tri(56.8,188,53.6,188,56.4,196,'#ff8fab'); // cortininhas
- px(44,198.4,16,3.2,'#8a5527');circ(47.4,198,2.4,'#e83e6b');circ(52,197.4,2.4,'#ffd83d');circ(56.6,198,2.4,'#ff5c8a');
- for(let i=0;i<7;i++){const bx=12+i*13,by=176+Math.sin(i+t*1.6)*2.6;line(bx,by,bx+13,by+2+Math.sin(i+1+t*1.6)*2.6,'#8a7f8d',1);tri(bx+2,by+1,bx+9,by+2,bx+5.5,by+11,['#ff5c8a','#ffd83d','#4fc3f7','#7ee787'][i%4])}}
+function cabin(t){
+ // Guias medidas: eixo x=52; topo (52,168); base y=250; meia-largura=42.
+ // Logo, os beirais são (10,250) e (94,250): inclinações espelhadas de 42x82.
+ const cx=52,top=168,base=250,half=42,left=cx-half,right=cx+half;
+ ell(cx,base+2,48,5,'rgba(35,90,40,.25)');
+ tri(left,base,cx,top,right,base,'#fff3e0');
+ tri(left,base,cx,top,cx,base,'#ffe3ee');
+ for(let i=1;i<6;i++){const y=top+i*13.2,w=half*(y-top)/(base-top)-2;line(cx-w,y,cx+w,y,'rgba(194,24,71,.16)',1.4)}
+ line(left,base,cx,top,'#c21847',3);line(right,base,cx,top,'#c21847',3);
+ line(cx,top,cx,base,'#e8b4c8',2);
+ for(let i=0;i<8;i++){const u=i/8,y=base-u*(base-top)-3,dx=half*(1-u)-1.5;circ(cx-dx,y,2.6,'#ff8fab');circ(cx+dx,y,2.6,'#ff8fab')}
+ // Porta exatamente no centro: base 39..65 (largura 26), ápice (52,205).
+ tri(cx-13,base,cx,205,cx+13,base,'#8a5527');
+ tri(cx-9,base,cx,214,cx+9,base,'#5d3a1a');
+ line(cx,214,cx,base,'#3d2610',1.6);circ(cx+5.4,234,1.8,'#ffd83d');
+ // Janelinha e floreira centradas em x=52.
+ circ(cx,192,5.6,'#bfe8ff');ring(cx,192,5.6,5.6,'#c21847',1.8);
+ line(cx,187,cx,197,'#c21847',1.2);line(cx-5,192,cx+5,192,'#c21847',1.2);
+ tri(cx-4.8,188,cx-1.6,188,cx-4.4,196,'#ff8fab');tri(cx+4.8,188,cx+1.6,188,cx+4.4,196,'#ff8fab');
+ px(cx-8,198.4,16,3.2,'#8a5527');circ(cx-4.6,198,2.4,'#e83e6b');circ(cx,197.4,2.4,'#ffd83d');circ(cx+4.6,198,2.4,'#ff5c8a');
+ line(left-2,base,right+2,base,'#8a5527',2.4);
+ // Bandeirinhas em duas curvas espelhadas: presas no topo (52,168) e nos postes verticais x=8/x=96.
+ const px1=8,px2=96,py=186,sway=Math.sin(t*1.6)*.35;
+ line(px1,py,px1,base,'#8a5527',2.2);line(px2,py,px2,base,'#8a5527',2.2);
+ circ(px1,py,2.5,'#c21847');circ(px2,py,2.5,'#c21847');circ(cx,top,2.6,'#c21847');
+ const curve=(side,u)=>{const x0=side<0?px1:px2,y0=py,x1=cx,y1=top,
+   mx=(x0+x1)/2,my=(y0+y1)/2+7+sway,v=1-u;
+   return [v*v*x0+2*v*u*mx+u*u*x1,v*v*y0+2*v*u*my+u*u*y1]};
+ const cols=['#ff5c8a','#ffd83d','#4fc3f7'];
+ [-1,1].forEach(side=>{let prev=curve(side,0);
+  for(let i=1;i<=24;i++){const pt=curve(side,i/24);line(prev[0],prev[1],pt[0],pt[1],'#8a7f8d',1);prev=pt}
+  [.18,.5,.82].forEach((u,i)=>{const a=curve(side,u-.075),b=curve(side,u+.075),m=curve(side,u);
+   tri(a[0],a[1],b[0],b[1],m[0],m[1]+10,cols[i])})})
+}
 
 
-function ipe(t){poly([[222,340],[231,210],[241,210],[248,340]],'#6d4525');poly([[227,340],[233.4,214],[238,214],[240.6,340]],'#8a5a33');
- ell(235,340,17,5,'#5d3a1a'); // raízes
- tri(224,340,232,322,236,340,'#6d4525');tri(236,340,240,322,248,340,'#6d4525');
- for(let i=0;i<30;i++)px(226.4+(i*7)%16,222+i*4,2,5.4,'#54331a');
- circ(235,292,3.4,'#54331a');ring(235,292,3.4,3.4,'#8a5a33',1.2); // nó do tronco
- const branches=[[234,225,190,150],[235,215,225,130],[236,220,262,145],[234,235,175,185],[237,230,268,190],[235,205,205,120],[234,228,158,168]];
- branches.forEach(([a,b,c,d])=>{line(a,b,c,d,'#6d4525',5);line(a,b,c,d,'#8a5a33',2)});
+function ipe(t){
+ // Guias medidas: eixo único x=222 para tronco, copa e raízes.
+ // Centros das flores em x 183..261/y 62..146; com o raio delas, a copa fica dentro da tela.
+ const ax=222,cy=104,rx=39,ry=46;
  const flower=(fx,fy,r,c)=>{for(let k=0;k<5;k++){const a=k/5*Math.PI*2;circ(fx+Math.cos(a)*r*.62,fy+Math.sin(a)*r*.62,r*.58,c)}circ(fx,fy,r*.4,'#fff6bf');px(fx-.6,fy-.6,1.2,1.2,'#b97a00')};
- canopy.forEach(([cx,cy,r])=>circ(cx+3.4,cy+5.4,r,'#e39a00')); // sombra da copa
- canopy.forEach(([cx,cy,r,c],i)=>{circ(cx,cy,r*.82,c);if(i%2===0)flower(cx-r*.3,cy-r*.24,r*.52,c);if(i%3===0)flower(cx+r*.36,cy+r*.3,r*.44,'#ffe873')});
- for(let i=0;i<56;i++){const a=i*2.4,rr=58+(i%5)*5;flower(205+Math.cos(a)*rr,92+Math.sin(a)*rr*.78,3.6,i%2?'#ffe873':'#ffd83d')}
- for(let i=0;i<76;i++){const bx=172+(i*29)%98,by=116+(i*17)%64;flower(bx,by,3.4,i%2?'#ffd83d':'#ffe873')}
- for(let i=0;i<14;i++){const hx=160+(i*23)%104,hy=150+(i*13)%40;line(hx,hy,hx+Math.sin(t*1.3+i)*2,hy+9,'#c98a00',1);flower(hx+Math.sin(t*1.3+i)*2,hy+11,3,'#ffd83d')} // cachos pendentes
- for(let i=0;i<150;i++){const pxv=146+(i*37)%124,pyv=330+(i*23)%42;ell(pxv,pyv,2.5,1.6,i%4===0?'#ffe873':i%3?'#ffd83d':'#f7c948');if(i%4===0)px(pxv-1,pyv-1,1.6,1.2,'#fff6bf')}}
+ // Galhos em pares espelhados: ponta esquerda ax-d e correspondente ax+d, na mesma altura.
+ const branch=(x1,y1,x2,y2)=>{for(let i=0;i<3;i++){const u0=i/3,u1=(i+1)/3;
+   line(x1+(x2-x1)*u0,y1+(y2-y1)*u0,x1+(x2-x1)*u1,y1+(y2-y1)*u1,'#6d4525',5-i*1.2);
+   line(x1+(x2-x1)*u0,y1+(y2-y1)*u0,x1+(x2-x1)*u1,y1+(y2-y1)*u1,'#8a5a33',2-i*.45)}};
+ [[ax,220,40,176],[ax,210,30,152],[ax,200,16,138]].forEach(([x1,y1,d,y2])=>{
+   branch(x1,y1,ax-d,y2);branch(x1,y1,ax+d,y2)});
+ branch(ax,198,ax,128);
+ // Galhinhos secundários também em pares espelhados, para a copa não ficar solta dos galhos.
+ [[ax-20,200,34,160],[ax-15,180,27,140]].forEach(([x1,y1,d,y2])=>{branch(x1,y1,ax-d,y2);branch(2*ax-x1,y1,ax+d,y2)});
+ // Tronco reto e vertical: topo 217..227 e base 214..230, ambos centrados em 222.
+ poly([[214,340],[217,196],[227,196],[230,340]],'#6d4525');
+ poly([[220,340],[221,200],[224,200],[224,340]],'#8a5a33');
+ [218.6,222,225.4].forEach((tx,j)=>{for(let i=0;i<9;i++)line(tx,214+i*14+(j%2)*4,tx,222+i*14+(j%2)*4,'#54331a',1.15)});
+ circ(ax,292,3.4,'#54331a');ring(ax,292,3.4,3.4,'#8a5a33',1.2);
+ // Raízes firmes e espelhadas, base comum y=342.
+ ell(ax,341,19,5,'#5d3a1a');
+ tri(ax-18,342,ax-6,324,ax,342,'#6d4525');
+ tri(ax,342,ax+6,324,ax+18,342,'#6d4525');
+ tri(ax-7,342,ax,328,ax+7,342,'#7a4e2b');
+ // Copa em camadas: sombra, massa florida e flores de cinco pétalas.
+ canopy.forEach(([x0,y0,r])=>circ(x0+2,y0+4,r,'#e39a00'));
+ canopy.forEach(([x0,y0,r,c],i)=>{circ(x0,y0,r*.82,c);if(i%2===0)flower(x0-r*.3,y0-r*.24,r*.52,c);if(i%3===0)flower(x0+r*.36,y0+r*.3,r*.44,'#ffe873')});
+ for(let i=0;i<64;i++){const a=i*2.399,rr=.72+(i%5)*.055;
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.3,i%2?'#ffe873':'#ffd83d')}
+ for(let i=0;i<76;i++){const a=i*2.399+.7,rr=Math.sqrt((i+.5)/76)*.82;
+   flower(ax+Math.cos(a)*rx*rr,cy+Math.sin(a)*ry*rr,3.1,i%2?'#ffd83d':'#ffe873')}
+ [[40,176],[34,162],[30,152],[22,144],[16,138]].forEach(([d,y])=>{
+   flower(ax-d,y,3.4,'#ffd83d');flower(ax+d,y,3.4,'#ffe873')});
+ // Cachos pendentes em pares simétricos sob a copa.
+ [-32,-24,-16,-8,8,16,24,32].forEach((dx,i)=>{const hx=ax+dx,hy=142+Math.abs(dx)*.12,
+   sway=Math.sin(t*1.3+i)*1.4;line(hx,hy,hx+sway,hy+8,'#c98a00',1);flower(hx+sway,hy+10,2.9,'#ffd83d')});
+ // Tapete de pétalas sob a copa, limitado à faixa x 176..264.
+ for(let i=0;i<150;i++){const x0=176+(i*37)%89,y0=330+(i*23)%42;
+   ell(x0,y0,2.5,1.6,i%4===0?'#ffe873':i%3?'#ffd83d':'#f7c948');
+   if(i%4===0)px(x0-1,y0-1,1.6,1.2,'#fff6bf')}}
+
 
 function draw(t){
  // céu em faixas pixel
